@@ -46,6 +46,8 @@ conditions will be documented during development.
 
 Project documentation is maintained in the `docs/` directory.
 
+- [Project overview](docs/project-overview.md)
+
 ## Project status
 
 Early development.
