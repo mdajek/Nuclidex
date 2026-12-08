@@ -1,0 +1,31 @@
+export type MeasurementQualifier =
+    | "approximate"
+    | "greater-than"
+    | "less-than"
+    | "greater-than-or-equal"
+    | "less-than-or-equal";
+
+export type MeasurementUncertainty =
+    | {
+        kind: "symmetric";
+        value: number;
+    }
+    | {
+        kind: "asymmetric";
+        plus: number;
+        minus: number;
+    };
+
+export interface MeasurementSource {
+    value: string;
+    uncertainty?: string;
+    unit?: string;
+    qualifier?: string;
+}
+
+export interface Measurement {
+    value: number;
+    uncertainty?: MeasurementUncertainty;
+    qualifier?: MeasurementQualifier;
+    original?: MeasurementSource;
+}

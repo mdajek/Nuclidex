@@ -9,3 +9,6 @@ dist/
 
 # Logs
 *.log
+
+# Raw nuclear data
+data/raw/livechart/*.csv

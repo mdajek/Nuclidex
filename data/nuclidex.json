@@ -1,0 +1,29 @@
+{
+    "schemaVersion": 1,
+    "elements": [
+        {
+            "atomicNumber": 54,
+            "symbol": "Xe",
+            "name": "Xenon"
+        }
+    ],
+    "nuclides": [
+        {
+            "atomicNumber": 54,
+            "massNumber": 132,
+            "stateIndex": 0
+        },
+        {
+            "atomicNumber": 54,
+            "massNumber": 135,
+            "stateIndex": 0
+        },
+        {
+            "atomicNumber": 54,
+            "massNumber": 135,
+            "stateIndex": 1
+        }
+    ],
+    "energyLevels": [],
+    "sources": []
+}
