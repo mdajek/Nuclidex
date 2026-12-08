@@ -1,0 +1,33 @@
+{
+  "name": "nuclidex",
+  "version": "0.1.0",
+  "description": "Interactive chart of nuclides and nuclear physics tools.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+  "build": "tsc",
+  "watch": "tsc --watch",
+  "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdajek/Nuclidex.git"
+  },
+  "keywords": [
+    "nuclides",
+    "isotopes",
+    "nuclear-physics",
+    "radioactivity",
+    "nuclear-decay",
+    "science"
+  ],
+  "author": "Michał Dajek",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/mdajek/Nuclidex/issues"
+  },
+  "homepage": "https://github.com/mdajek/Nuclidex#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
