@@ -5,9 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-  "build": "tsc",
-  "watch": "tsc --watch",
-  "typecheck": "tsc --noEmit"
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
@@ -29,5 +29,8 @@
   "homepage": "https://github.com/mdajek/Nuclidex#readme",
   "devDependencies": {
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3"
   }
 }
