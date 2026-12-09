@@ -8,7 +8,7 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs scripts/testNubaseMeasurementMapper.mjs scripts/testNubaseDecayMapper.mjs scripts/testMeasurementProvenance.mjs",
+    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs scripts/testNubaseMeasurementMapper.mjs scripts/testNubaseDecayMapper.mjs scripts/testMeasurementProvenance.mjs scripts/testMeasurementResolver.mjs scripts/testIsomerMeasurementMerger.mjs",
     "test:api": "npm run build && node scripts/testLiveChartClient.mjs",
     "import:livechart": "npm run build && node scripts/importLiveChart.mjs",
     "import:discover": "npm run build && node scripts/discoverLiveChartIsotopes.mjs",

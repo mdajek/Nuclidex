@@ -1,6 +1,12 @@
 import type { Decay } from "./decay.js";
 import type { Measurement, MeasurementSource } from "./measurement.js";
 import type { QValues } from "./qValues.js";
+import type {
+    NuclideMeasurementComparisons
+} from "./measurementResolution.js";
+import type {
+    DecaySourceReport
+} from "./decayReport.js";
 
 export interface NuclearRecordSource {
     sourceId: string;
@@ -49,7 +55,9 @@ export interface Nuclide {
     qValues?: QValues;
     decays?: Decay[];
     decayCoverage?: "complete" | "partial" | "unknown";
+    decayReports?: DecaySourceReport[];
 
     // Data provenance
+    measurementComparisons?: NuclideMeasurementComparisons;
     sources?: NuclearRecordSource[];
 }

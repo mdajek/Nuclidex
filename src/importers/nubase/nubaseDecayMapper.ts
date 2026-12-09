@@ -1,6 +1,14 @@
 import type { DecayMode } from "../../types/decay.js";
 import type { Measurement } from "../../types/measurement.js";
 import type { NubaseState } from "./nubaseParser.js";
+import type {
+    ReportedDecayEntry as NubaseDecayEntry
+} from "../../types/decayReport.js";
+
+export type {
+    ReportedDecayStatus as NubaseDecayStatus,
+    ReportedDecayEntry as NubaseDecayEntry
+} from "../../types/decayReport.js";
 
 import {
     mapMeasurement
@@ -28,22 +36,6 @@ const NUBASE_DECAY_MODES = new Map<string, DecayMode>([
     ["IT", "isomeric-transition"],
     ["SF", "spontaneous-fission"]
 ]);
-
-export type NubaseDecayStatus =
-    | "reported"
-    | "unknown-intensity"
-    | "possible"
-    | "review";
-
-export interface NubaseDecayEntry {
-    kind: "decay" | "abundance";
-    sourceMode: string;
-    mode?: DecayMode;
-    status: NubaseDecayStatus;
-    intensity?: Measurement;
-    raw: string;
-    reason?: string;
-}
 
 export function mapNubaseDecayEntry(
     raw: string
