@@ -16,7 +16,9 @@
     "import:xenon:levels": "npm run build && node scripts/importXenonEnergyLevels.mjs",
     "import:nubase": "npm run build && node scripts/importNubase.mjs",
     "import:xenon:isomers": "npm run build && node scripts/matchXenonIsomers.mjs",
-    "analyze:xenon": "npm run build && node scripts/analyzeXenonData.mjs"
+    "analyze:xenon": "npm run build && node scripts/analyzeXenonData.mjs",
+    "generate:xenon": "npm run build && node scripts/generateXenonDataset.mjs",
+    "import:xenon": "npm run import:discover && npm run import:xenon:ground && npm run import:xenon:levels && npm run import:nubase && npm run generate:xenon"
   },
   "repository": {
     "type": "git",
