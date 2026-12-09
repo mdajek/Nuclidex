@@ -6,6 +6,10 @@ import {
     mapMeasurement
 } from "../livechart/liveChartMeasurementMapper.js";
 
+import {
+    createNubaseMeasurementSource
+} from "./nubaseMeasurementMapper.js";
+
 const NUBASE_DECAY_MODES = new Map<string, DecayMode>([
     ["A", "alpha"],
     ["B-", "beta-minus"],
@@ -157,9 +161,21 @@ export function mapNubaseDecayEntry(
 export function mapNubaseDecays(
     state: NubaseState
 ): NubaseDecayEntry[] {
-    return state.decayRaw
+    const entries = state.decayRaw
         .split(";")
         .map(part => part.trim())
         .filter(part => part !== "")
         .map(mapNubaseDecayEntry);
+
+    for (const [index, entry] of entries.entries()) {
+        if (entry.intensity !== undefined) {
+            entry.intensity.source =
+                createNubaseMeasurementSource(
+                    state,
+                    `decayRaw[${index}]`
+                );
+        }
+    }
+
+    return entries;
 }

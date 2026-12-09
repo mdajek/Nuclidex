@@ -3,170 +3,151 @@ import type { NuclearRecordSource } from "../../types/nuclide.js";
 import type { LiveChartCsvRow } from "./liveChartCsvParser.js";
 
 import {
-    parseRequiredNumber,
-    parseOptionalNumber
+  parseRequiredNumber,
+  parseOptionalNumber,
 } from "./liveChartValueParser.js";
 
-import {
-    mapMeasurement
-} from "./liveChartMeasurementMapper.js";
+import { mapMeasurement } from "./liveChartMeasurementMapper.js";
 
-import {
-    mapLiveChartHalfLife
-} from "./liveChartHalfLifeMapper.js";
+import { mapLiveChartHalfLife } from "./liveChartHalfLifeMapper.js";
 
-import {
-    mapLiveChartDecays
-} from "./liveChartDecayMapper.js";
+import { mapLiveChartDecays } from "./liveChartDecayMapper.js";
 
-export function mapLiveChartEnergyLevel(
-    row: LiveChartCsvRow
-): EnergyLevel {
-    const atomicNumber = parseRequiredNumber(row.z, "z");
-    const neutronNumber = parseRequiredNumber(row.n, "n");
-    const levelIndex = parseRequiredNumber(row.idx, "idx");
+import { attachLiveChartProvenance } from "./liveChartProvenance.js";
 
-    const massNumber = atomicNumber + neutronNumber;
+export function mapLiveChartEnergyLevel(row: LiveChartCsvRow): EnergyLevel {
+  const atomicNumber = parseRequiredNumber(row.z, "z");
+  const neutronNumber = parseRequiredNumber(row.n, "n");
+  const levelIndex = parseRequiredNumber(row.idx, "idx");
 
-    if (
-        !Number.isSafeInteger(atomicNumber) ||
-        !Number.isSafeInteger(neutronNumber) ||
-        !Number.isSafeInteger(massNumber) ||
-        !Number.isSafeInteger(levelIndex) ||
-        atomicNumber < 0 ||
-        neutronNumber < 0 ||
-        massNumber < 1 ||
-        levelIndex < 0
-    ) {
-        throw new Error("Invalid energy level identification.");
+  const massNumber = atomicNumber + neutronNumber;
+
+  if (
+    !Number.isSafeInteger(atomicNumber) ||
+    !Number.isSafeInteger(neutronNumber) ||
+    !Number.isSafeInteger(massNumber) ||
+    !Number.isSafeInteger(levelIndex) ||
+    atomicNumber < 0 ||
+    neutronNumber < 0 ||
+    massNumber < 1 ||
+    levelIndex < 0
+  ) {
+    throw new Error("Invalid energy level identification.");
+  }
+
+  const level: EnergyLevel = {
+    atomicNumber,
+    massNumber,
+    levelIndex,
+    ...mapLiveChartHalfLife(row),
+  };
+
+  // Nuclear energy
+  const energy = mapMeasurement({
+    value: row.energy,
+    uncertainty: row.unc_e,
+    unit: "keV",
+    fieldName: "energy",
+  });
+
+  const energyShift = row.energy_shift?.trim();
+
+  if (energyShift) {
+    level.energyShift = energyShift;
+
+    if (energy !== undefined) {
+      level.relativeEnergyKeV = energy;
+    }
+  } else if (energy !== undefined) {
+    level.excitationEnergyKeV = energy;
+  }
+
+  const riplShift = parseOptionalNumber(row.ripl_shift, "ripl_shift");
+
+  if (riplShift !== undefined) {
+    level.riplShiftKeV = riplShift;
+  }
+
+  // Nuclear structure
+  const spinParity = row.jp?.trim();
+
+  if (spinParity) {
+    level.spinParity = spinParity;
+  }
+
+  const spinParityOrder = parseOptionalNumber(row.jp_order, "jp_order");
+
+  if (spinParityOrder !== undefined) {
+    if (!Number.isSafeInteger(spinParityOrder) || spinParityOrder < 0) {
+      throw new Error("Invalid spin-parity order.");
     }
 
-    const level: EnergyLevel = {
-        atomicNumber,
-        massNumber,
-        levelIndex,
-        ...mapLiveChartHalfLife(row)
-    };
+    level.spinParityOrder = spinParityOrder;
+  }
 
-    // Nuclear energy
-    const energy = mapMeasurement({
-        value: row.energy,
-        uncertainty: row.unc_e,
-        unit: "keV",
-        fieldName: "energy"
-    });
+  const isospin = row.isospin?.trim();
 
-    const energyShift = row.energy_shift?.trim();
+  if (isospin) {
+    level.isospin = isospin;
+  }
 
-    if (energyShift) {
-        level.energyShift = energyShift;
+  // Nuclear moments
+  const magneticDipole = mapMeasurement({
+    value: row.magnetic_dipole,
+    uncertainty: row.unc_mn,
+    unit: "µN",
+    fieldName: "magnetic_dipole",
+  });
 
-        if (energy !== undefined) {
-            level.relativeEnergyKeV = energy;
-        }
-    } else if (energy !== undefined) {
-        level.excitationEnergyKeV = energy;
-    }
+  if (magneticDipole !== undefined) {
+    level.magneticDipoleMomentMuN = magneticDipole;
+  }
 
-    const riplShift = parseOptionalNumber(
-        row.ripl_shift,
-        "ripl_shift"
-    );
+  const electricQuadrupole = mapMeasurement({
+    value: row.electric_quadrupole,
+    uncertainty: row.unc_eq,
+    unit: "barn",
+    fieldName: "electric_quadrupole",
+  });
 
-    if (riplShift !== undefined) {
-        level.riplShiftKeV = riplShift;
-    }
+  if (electricQuadrupole !== undefined) {
+    level.electricQuadrupoleMomentBarn = electricQuadrupole;
+  }
 
-    // Nuclear structure
-    const spinParity = row.jp?.trim();
+  // Nuclear decay
+  const decays = mapLiveChartDecays(row, atomicNumber, massNumber);
 
-    if (spinParity) {
-        level.spinParity = spinParity;
-    }
+  level.decays = decays;
 
-    const spinParityOrder = parseOptionalNumber(
-        row.jp_order,
-        "jp_order"
-    );
+  level.decayCoverage = decays.length > 0 ? "partial" : "unknown";
 
-    if (spinParityOrder !== undefined) {
-        if (
-            !Number.isSafeInteger(spinParityOrder) ||
-            spinParityOrder < 0
-        ) {
-            throw new Error("Invalid spin-parity order.");
-        }
+  // Data provenance
+  const source: NuclearRecordSource = {
+    sourceId: "iaea-livechart",
+    fieldGroup: "levels",
+  };
 
-        level.spinParityOrder = spinParityOrder;
-    }
+  if (row.Extraction_date?.trim()) {
+    source.extractionDate = row.Extraction_date;
+  }
 
-    const isospin = row.isospin?.trim();
+  if (row["ENSDF_publication_cut-off"]?.trim()) {
+    source.ensdfPublicationCutoff = row["ENSDF_publication_cut-off"];
+  }
 
-    if (isospin) {
-        level.isospin = isospin;
-    }
+  if (row.ENSDF_authors?.trim()) {
+    source.ensdfAuthors = row.ENSDF_authors;
+  }
 
-    // Nuclear moments
-    const magneticDipole = mapMeasurement({
-        value: row.magnetic_dipole,
-        uncertainty: row.unc_mn,
-        unit: "µN",
-        fieldName: "magnetic_dipole"
-    });
+  level.sources = [source];
 
-    if (magneticDipole !== undefined) {
-        level.magneticDipoleMomentMuN = magneticDipole;
-    }
+  attachLiveChartProvenance(level, source);
 
-    const electricQuadrupole = mapMeasurement({
-        value: row.electric_quadrupole,
-        uncertainty: row.unc_eq,
-        unit: "barn",
-        fieldName: "electric_quadrupole"
-    });
-
-    if (electricQuadrupole !== undefined) {
-        level.electricQuadrupoleMomentBarn = electricQuadrupole;
-    }
-
-    // Nuclear decay
-    const decays = mapLiveChartDecays(
-        row,
-        atomicNumber,
-        massNumber
-    );
-
-    level.decays = decays;
-
-    level.decayCoverage =
-        decays.length > 0 ? "partial" : "unknown";
-
-    // Data provenance
-    const source: NuclearRecordSource = {
-        sourceId: "iaea-livechart",
-        fieldGroup: "levels"
-    };
-
-    if (row.Extraction_date?.trim()) {
-        source.extractionDate = row.Extraction_date;
-    }
-
-    if (row["ENSDF_publication_cut-off"]?.trim()) {
-        source.ensdfPublicationCutoff =
-            row["ENSDF_publication_cut-off"];
-    }
-
-    if (row.ENSDF_authors?.trim()) {
-        source.ensdfAuthors = row.ENSDF_authors;
-    }
-
-    level.sources = [source];
-
-    return level;
+  return level;
 }
 
 export function mapLiveChartEnergyLevels(
-    rows: LiveChartCsvRow[]
+  rows: LiveChartCsvRow[],
 ): EnergyLevel[] {
-    return rows.map(mapLiveChartEnergyLevel);
+  return rows.map(mapLiveChartEnergyLevel);
 }

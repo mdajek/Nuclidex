@@ -23,10 +23,24 @@ export interface MeasurementSource {
     qualifier?: string;
 }
 
+export interface MeasurementProvenance {
+    sourceId: string;
+    recordId: string;
+    field: string;
+
+    fieldGroup?: "ground_states" | "levels" | "states";
+
+    version?: string;
+    extractionDate?: string;
+    ensdfPublicationCutoff?: string;
+    ensdfAuthors?: string;
+}
+
 export interface Measurement {
     value: number;
     uncertainty?: MeasurementUncertainty;
     qualifier?: MeasurementQualifier;
     estimated?: boolean;
     original?: MeasurementSource;
+    source?: MeasurementProvenance;
 }

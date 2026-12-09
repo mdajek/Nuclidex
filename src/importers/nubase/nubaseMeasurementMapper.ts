@@ -1,10 +1,13 @@
 import type {
     Measurement,
     MeasurementQualifier,
-    MeasurementSource
+    MeasurementSource,
+    MeasurementProvenance
 } from "../../types/measurement.js";
 
 import type { NubaseState } from "./nubaseParser.js";
+
+import { NUBASE_VERSION } from "./nubaseClient.js";
 
 const SECONDS_PER_YEAR = 31556926;
 
@@ -54,11 +57,25 @@ export type NubaseMeasurementResult =
         reason?: string;
     };
 
+export function createNubaseMeasurementSource(
+    state: NubaseState,
+    field: string
+): MeasurementProvenance {
+    return {
+        sourceId: `nubase-${NUBASE_VERSION}`,
+        recordId: state.designation,
+        field,
+        fieldGroup: "states",
+        version: NUBASE_VERSION
+    };
+}
+
 export function mapNubaseMeasurement(
     rawValue: string,
     rawUncertainty: string,
     unit: string,
-    kind: "energy" | "half-life"
+    kind: "energy" | "half-life",
+    source?: MeasurementProvenance
 ): NubaseMeasurementResult {
     const valueText = rawValue.trim();
     const uncertaintyText = rawUncertainty.trim();
@@ -127,6 +144,10 @@ export function mapNubaseMeasurement(
         original
     };
 
+    if (source !== undefined) {
+        measurement.source = source;
+    }
+
     const qualifier = QUALIFIERS.get(match[1] ?? "");
 
     if (qualifier !== undefined) {
@@ -185,7 +206,11 @@ export function mapNubaseExcitationEnergy(
         state.excitationEnergyRaw,
         state.excitationUncertaintyRaw,
         "keV",
-        "energy"
+        "energy",
+        createNubaseMeasurementSource(
+            state,
+            "excitationEnergy"
+        )
     );
 }
 
@@ -196,6 +221,10 @@ export function mapNubaseHalfLife(
         state.halfLifeRaw,
         state.halfLifeUncertaintyRaw,
         state.halfLifeUnit,
-        "half-life"
+        "half-life",
+        createNubaseMeasurementSource(
+            state,
+            "halfLife"
+        )
     );
 }
