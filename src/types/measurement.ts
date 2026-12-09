@@ -27,5 +27,6 @@ export interface Measurement {
     value: number;
     uncertainty?: MeasurementUncertainty;
     qualifier?: MeasurementQualifier;
+    estimated?: boolean;
     original?: MeasurementSource;
 }

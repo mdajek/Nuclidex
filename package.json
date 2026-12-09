@@ -8,14 +8,15 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs",
+    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs scripts/testNubaseMeasurementMapper.mjs scripts/testNubaseDecayMapper.mjs",
     "test:api": "npm run build && node scripts/testLiveChartClient.mjs",
     "import:livechart": "npm run build && node scripts/importLiveChart.mjs",
     "import:discover": "npm run build && node scripts/discoverLiveChartIsotopes.mjs",
     "import:xenon:ground": "npm run build && node scripts/importXenonGroundStates.mjs",
     "import:xenon:levels": "npm run build && node scripts/importXenonEnergyLevels.mjs",
     "import:nubase": "npm run build && node scripts/importNubase.mjs",
-    "import:xenon:isomers": "npm run build && node scripts/matchXenonIsomers.mjs"
+    "import:xenon:isomers": "npm run build && node scripts/matchXenonIsomers.mjs",
+    "analyze:xenon": "npm run build && node scripts/analyzeXenonData.mjs"
   },
   "repository": {
     "type": "git",

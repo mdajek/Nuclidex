@@ -18,7 +18,7 @@ const DECAY_MODES = new Map<string, DecayMode>([
     ["B+", "beta-plus"],
     ["EC", "electron-capture"],
     ["2B-", "double-beta-minus"],
-    ["2B+", "double-beta-plus"],
+    ["2B+", "double-beta-plus-family"],
     ["2EC", "double-electron-capture"],
     ["EC+B+", "electron-capture-beta-plus"],
     ["P", "proton-emission"],
@@ -26,7 +26,9 @@ const DECAY_MODES = new Map<string, DecayMode>([
     ["2P", "two-proton-emission"],
     ["2N", "two-neutron-emission"],
     ["B-N", "beta-delayed-neutron"],
+    ["B-2N", "beta-delayed-two-neutrons"],
     ["B+P", "beta-delayed-proton"],
+    ["ECP", "electron-capture-delayed-proton"],
     ["IT", "isomeric-transition"],
     ["SF", "spontaneous-fission"]
 ]);
@@ -88,6 +90,8 @@ export function calculateDaughterNuclide(
 
         case "double-beta-plus":
         case "double-electron-capture":
+        case "double-beta-plus-family":
+        case "electron-capture-beta-plus-combined":
             deltaZ = -2;
             break;
 
@@ -114,7 +118,13 @@ export function calculateDaughterNuclide(
             deltaA = -1;
             break;
 
+        case "beta-delayed-two-neutrons":
+            deltaZ = 1;
+            deltaA = -2;
+            break;
+
         case "beta-delayed-proton":
+        case "electron-capture-delayed-proton":
             deltaZ = -2;
             deltaA = -1;
             break;
@@ -126,7 +136,7 @@ export function calculateDaughterNuclide(
             return undefined;
     }
 
-    const daughter = {
+    const daughter: DaughterNuclide = {
         atomicNumber: atomicNumber + deltaZ,
         massNumber: massNumber + deltaA
     };

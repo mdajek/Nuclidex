@@ -156,4 +156,131 @@ console.log(JSON.stringify(groundDecays, null, 4));
 console.log("\nXe-135m decays:");
 console.log(JSON.stringify(isomerDecays, null, 4));
 
+// Extended decay mode mapping
+assert.equal(
+    mapDecayMode("ECP"),
+    "electron-capture-delayed-proton"
+);
+
+assert.equal(
+    mapDecayMode("B-2N"),
+    "beta-delayed-two-neutrons"
+);
+
+assert.equal(
+    mapDecayMode("2B+"),
+    "double-beta-plus-family"
+);
+
+// Xe-110 -> Te-109
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "electron-capture-delayed-proton",
+        54,
+        110
+    ),
+    {
+        atomicNumber: 52,
+        massNumber: 109
+    }
+);
+
+// Xe-113 -> Te-112
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "electron-capture-delayed-proton",
+        54,
+        113
+    ),
+    {
+        atomicNumber: 52,
+        massNumber: 112
+    }
+);
+
+// Xe-149 -> Cs-147
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "beta-delayed-two-neutrons",
+        54,
+        149
+    ),
+    {
+        atomicNumber: 55,
+        massNumber: 147
+    }
+);
+
+// Xe-150 -> Cs-148
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "beta-delayed-two-neutrons",
+        54,
+        150
+    ),
+    {
+        atomicNumber: 55,
+        massNumber: 148
+    }
+);
+
+// Xe-124 -> Te-124
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "double-beta-plus-family",
+        54,
+        124
+    ),
+    {
+        atomicNumber: 52,
+        massNumber: 124
+    }
+);
+
+// Combined electron capture and positron emission
+assert.deepEqual(
+    calculateDaughterNuclide(
+        "electron-capture-beta-plus-combined",
+        54,
+        124
+    ),
+    {
+        atomicNumber: 52,
+        massNumber: 124
+    }
+);
+
+// Preserve known branching ratio
+const extendedEcp = mapLiveChartDecays({
+    decay_1: "ECP",
+    "decay_1_%": "7"
+}, 54, 113);
+
+assert.equal(extendedEcp[0].sourceMode, "ECP");
+
+assert.ok(
+    Math.abs(extendedEcp[0].branchingRatio.value - 0.07) < 1e-12
+);
+
+// Preserve missing branching ratio
+const extendedB2n = mapLiveChartDecays({
+    decay_1: "B-2N",
+    "decay_1_%": ""
+}, 54, 150);
+
+assert.equal(extendedB2n[0].branchingRatio, undefined);
+
+// All observed xenon decay codes
+const xenonDecayCodes = [
+    "2B-", "2B+", "2P", "A",
+    "B-", "B-2N", "B-N", "B+P",
+    "EC", "EC+B+", "ECP", "IT"
+];
+
+assert.ok(xenonDecayCodes.every(
+    code => mapDecayMode(code) !== "unknown"
+));
+
+console.log("All extended decay mode tests passed.");
+
 console.log("\nAll decay mapper tests passed.");
