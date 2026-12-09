@@ -1,10 +1,81 @@
-const appName: string = "Nuclidex";
-const appVersion: string = "0.1.0";
+import {
+    loadNuclearData
+} from "./data/dataLoader.js";
 
-console.log(`${appName} v${appVersion}`);
+import {
+    NuclearDataRepository
+} from "./data/nuclearDataRepository.js";
 
-const versionElement = document.getElementById("app-version");
+const appName = "Nuclidex";
+const appVersion = "0.1.0";
 
-if (versionElement) {
-    versionElement.textContent = `${appName} v${appVersion}`;
+async function initializeApp(): Promise<void> {
+
+    console.log(`${appName} v${appVersion}`);
+
+    console.log("Initializing application...");
+
+    try {
+
+        // Load nuclear data
+        console.log("Loading nuclear data...");
+
+        const { index, dataset } =
+            await loadNuclearData();
+
+        // Initialize the data repository
+        const repository =
+            new NuclearDataRepository(
+                index,
+                dataset
+            );
+
+        // Display dataset statistics
+        console.table({
+            basicNuclides: index.nuclides.length,
+            detailedElements: dataset.elements.length,
+            detailedNuclides: dataset.nuclides.length,
+            energyLevels: dataset.energyLevels.length,
+            dataSources: dataset.sources.length
+        });
+
+        // Verify repository access
+        console.log(
+            "Xe-135 ground state:",
+            repository.getGroundState(54, 135)
+        );
+
+        console.log(
+            "Xe-135 isomers:",
+            repository.getIsomers(54, 135)
+        );
+
+        console.log(
+            "Xe-135 energy levels:",
+            repository.getEnergyLevels(54, 135)
+        );
+
+        console.log(
+            "U-238 basic data:",
+            repository.getBasicNuclide(92, 238)
+        );
+
+        console.log(
+            "Xe-133n:",
+            repository.getNuclide(54, 133, 2)
+        );
+
+        console.log(
+            "Application initialized successfully."
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Failed to initialize application:",
+            error
+        );
+    }
 }
+
+void initializeApp();
