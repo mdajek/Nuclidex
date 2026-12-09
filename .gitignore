@@ -10,5 +10,5 @@ dist/
 # Logs
 *.log
 
-# Raw nuclear data
-data/raw/livechart/*.csv
+# Automatically downloaded raw nuclear data
+/data/raw/
