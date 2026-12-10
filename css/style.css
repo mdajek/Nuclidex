@@ -9,6 +9,44 @@
   --color-accent: #ffffff;
   --color-axis: #303030;
 
+
+  /* Decay mode colors */
+
+  --decay-color-alpha: #C5A83C;
+
+  --decay-color-beta-minus: #32699F;
+  --decay-color-beta-plus: #A44747;
+
+  --decay-color-electron-capture: #438557;
+
+  --decay-color-double-beta-minus: #28466F;
+  --decay-color-double-beta-plus: #783747;
+  --decay-color-double-electron-capture: #315A38;
+
+  --decay-color-double-beta-plus-family: #875267;
+
+  --decay-color-electron-capture-beta-plus: #72613E;
+  --decay-color-electron-capture-beta-plus-combined: #84604D;
+
+  --decay-color-proton-emission: #AF6834;
+  --decay-color-neutron-emission: #307F83;
+
+  --decay-color-beta-delayed-neutron: #467DAA;
+  --decay-color-beta-delayed-proton: #B66B51;
+  --decay-color-electron-capture-delayed-proton: #6E8C45;
+
+  --decay-color-isomeric-transition: #7756A0;
+  --decay-color-spontaneous-fission: #A45E85;
+  --decay-color-cluster-decay: #795C42;
+
+  --decay-color-unknown: #555555;
+
+  /* Nuclear data status colors */
+
+  --decay-color-stable: #101010;
+  --decay-color-unavailable: #555555;
+  --decay-color-unallocated: #707070;
+
   --nuclide-tile-size: 64px;
   --nuclide-tile-gap: 2px;
 
@@ -122,6 +160,13 @@ main {
   border: 1px solid var(--color-border);
 }
 
+/* Chart panning */
+
+#chart-viewport.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
 /* Nuclide chart */
 
 #nuclide-chart {
@@ -232,6 +277,37 @@ main {
   align-self: center;
 }
 
+/* Decay color statuses */
+
+.nuclide-tile[data-decay-color-status="stable"] {
+  background-color: var(--decay-color-stable);
+}
+
+.nuclide-tile[data-decay-color-status="unavailable"] {
+  background-color: var(--decay-color-unavailable);
+}
+
+.nuclide-tile[data-decay-color-status="reported-single"],
+.nuclide-tile[data-decay-color-status="reported-proportional"],
+.nuclide-tile[data-decay-color-status="partial-proportional"] {
+  border-style: dashed;
+}
+
+/* Text readability on colored backgrounds */
+
+.nuclide-tile[data-decay-color-status="proportional"] span,
+.nuclide-tile[data-decay-color-status="reported-single"] span,
+.nuclide-tile[data-decay-color-status="reported-proportional"] span,
+.nuclide-tile[data-decay-color-status="partial-proportional"] span {
+  color: #ffffff;
+
+  text-shadow:
+    -1px 0 #181818,
+    1px 0 #181818,
+    0 -1px #181818,
+    0 1px #181818;
+}
+
 /* Chart axes */
 
 .chart-axis-label {
@@ -274,6 +350,86 @@ main {
   background-color: var(--color-border);
   color: var(--color-accent);
   font-size: 11px;
+}
+
+
+/* Decay mode legend */
+
+#decay-legend {
+  margin-top: 20px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+#decay-legend h3 {
+  margin: 0 0 12px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  color: var(--color-text);
+}
+
+/* Legend layout */
+
+#decay-legend-items {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+
+  gap: 10px 16px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* Individual legend item */
+
+.decay-legend-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+/* Legend color swatches */
+
+.decay-legend-swatch {
+  display: inline-block;
+
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #808080;
+}
+
+.decay-legend-swatch--dashed {
+  border-style: dashed;
+}
+
+/* Basic nuclide swatch */
+
+.decay-legend-item[data-legend-key="basic"]
+  .decay-legend-swatch {
+  border-color: var(--color-border);
+}
+
+/* Legend text labels */
+
+.decay-legend-label {
+  font-size: 12px;
+  line-height: 1.4;
+
+  color: var(--color-text);
 }
 
 /* Footer */

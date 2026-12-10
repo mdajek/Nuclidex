@@ -1,8 +1,8 @@
 import { loadNuclearData } from "./data/dataLoader.js";
-
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
-
 import { renderNuclideChart } from "./chart.js";
+import { renderDecayLegend } from "./utils/renderDecayLegend.js";
+import { initializeChartPanning } from "./interaction/chartPanning.js";
 
 const appName = "Nuclidex";
 const appVersion = "0.1.0";
@@ -43,6 +43,12 @@ async function initializeApp(): Promise<void> {
 
     // Render the nuclide chart
     renderNuclideChart(repository);
+
+    // Render the decay mode legend
+    renderDecayLegend();
+
+    // Initialize chart interactions
+    initializeChartPanning();
 
     console.log("Application initialized successfully.");
   } catch (error) {

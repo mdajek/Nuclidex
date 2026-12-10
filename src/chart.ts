@@ -1,9 +1,10 @@
 
-import type { BasicNuclide } from "./types/basicNuclide.js";
 import type { NuclearDataRepository } from "./data/nuclearDataRepository.js";
+import type { BasicNuclide } from "./types/basicNuclide.js";
 
-import { formatHalfLife } from "./utils/formatHalfLife.js";
+import { applyDecayColor } from "./utils/applyDecayColor.js";
 import { formatDecayModes } from "./utils/formatDecayModes.js";
+import { formatHalfLife } from "./utils/formatHalfLife.js";
 
 interface GridPosition {
   column: number;
@@ -160,7 +161,6 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
       nuclide.massNumber,
     );
 
-    
     if (groundState !== undefined) {
       tile.classList.add("nuclide-tile--detailed");
 
@@ -188,13 +188,15 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
       decayModes.className = "nuclide-decay-modes";
       decayModes.textContent = formatDecayModes(groundState);
-      decayModes.title = decayModes.textContent;
 
       tile.appendChild(decayModes);
+
+      // Apply decay mode colors and tooltip
+
+      applyDecayColor(tile, groundState);
     } else {
       tile.classList.add("nuclide-tile--basic");
     }
-
 
     // Calculate tile position
 
@@ -218,6 +220,19 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
     viewport.scrollLeft = 0;
     viewport.scrollTop = viewport.scrollHeight;
   }
+
+  // TODO: Remove temporary xenon centering
+  // after implementing nuclide search and zoom.
+
+  const initialNuclide = chart.querySelector(
+    '[data-atomic-number="54"][data-mass-number="135"]',
+  );
+
+  initialNuclide?.scrollIntoView({
+    block: "center",
+    inline: "center",
+    behavior: "instant",
+  });
 
   console.log("Nuclide tiles rendered:", nuclides.length);
 }
