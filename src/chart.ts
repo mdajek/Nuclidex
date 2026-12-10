@@ -1,4 +1,9 @@
+
 import type { BasicNuclide } from "./types/basicNuclide.js";
+import type { NuclearDataRepository } from "./data/nuclearDataRepository.js";
+
+import { formatHalfLife } from "./utils/formatHalfLife.js";
+import { formatDecayModes } from "./utils/formatDecayModes.js";
 
 interface GridPosition {
   column: number;
@@ -23,6 +28,13 @@ function createNuclideTile(nuclide: BasicNuclide): HTMLDivElement {
   const tile = document.createElement("div");
 
   tile.className = "nuclide-tile";
+
+  // Store nuclide identification data
+
+  tile.dataset.atomicNumber = String(nuclide.atomicNumber);
+  tile.dataset.neutronNumber = String(nuclide.neutronNumber);
+  tile.dataset.massNumber = String(nuclide.massNumber);
+  tile.dataset.symbol = nuclide.symbol;
 
   const massNumber = document.createElement("span");
 
@@ -95,7 +107,9 @@ function renderChartAxes(
 
 // Render the complete nuclide chart
 
-export function renderNuclideChart(nuclides: readonly BasicNuclide[]): void {
+export function renderNuclideChart(repository: NuclearDataRepository): void {
+  const nuclides = repository.getAllBasicNuclides();
+
   const chart = document.getElementById("nuclide-chart");
 
   if (!chart) {
@@ -122,8 +136,6 @@ export function renderNuclideChart(nuclides: readonly BasicNuclide[]): void {
 
   console.log("Maximum neutron number:", maxNeutronNumber);
 
-  // Create a document fragment
-
   // Configure chart grid dimensions
 
   chart.style.gridTemplateRows = `repeat(${maxAtomicNumber + 1}, var(--nuclide-tile-size)) var(--chart-axis-height)`;
@@ -140,6 +152,51 @@ export function renderNuclideChart(nuclides: readonly BasicNuclide[]): void {
 
   for (const nuclide of nuclides) {
     const tile = createNuclideTile(nuclide);
+
+    // Check whether detailed nuclear data is available
+
+    const groundState = repository.getGroundState(
+      nuclide.atomicNumber,
+      nuclide.massNumber,
+    );
+
+    
+    if (groundState !== undefined) {
+      tile.classList.add("nuclide-tile--detailed");
+
+      // Create the atomic number label
+
+      const atomicNumber = document.createElement("span");
+
+      atomicNumber.className = "nuclide-atomic-number";
+      atomicNumber.textContent = String(nuclide.atomicNumber);
+
+      tile.appendChild(atomicNumber);
+
+      // Create the half-life label
+
+      const halfLife = document.createElement("span");
+
+      halfLife.className = "nuclide-half-life";
+      halfLife.textContent = formatHalfLife(groundState);
+
+      tile.appendChild(halfLife);
+
+      // Create the decay mode label
+
+      const decayModes = document.createElement("span");
+
+      decayModes.className = "nuclide-decay-modes";
+      decayModes.textContent = formatDecayModes(groundState);
+      decayModes.title = decayModes.textContent;
+
+      tile.appendChild(decayModes);
+    } else {
+      tile.classList.add("nuclide-tile--basic");
+    }
+
+
+    // Calculate tile position
 
     const position = getNuclidePosition(nuclide, maxAtomicNumber);
 
