@@ -1,3 +1,4 @@
+
 import {
     loadNuclearData
 } from "./data/dataLoader.js";
@@ -5,6 +6,10 @@ import {
 import {
     NuclearDataRepository
 } from "./data/nuclearDataRepository.js";
+
+import {
+    renderNuclideChart
+} from "./chart.js";
 
 const appName = "Nuclidex";
 const appVersion = "0.1.0";
@@ -63,6 +68,11 @@ async function initializeApp(): Promise<void> {
         console.log(
             "Xe-133n:",
             repository.getNuclide(54, 133, 2)
+        );
+
+        // Render the nuclide chart
+        renderNuclideChart(
+            repository.getAllBasicNuclides()
         );
 
         console.log(
