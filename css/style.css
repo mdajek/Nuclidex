@@ -1,3 +1,4 @@
+
 /* Color palette */
 
 :root {
@@ -7,8 +8,13 @@
     --color-text: #e0e0e0;
     --color-text-secondary: #a0a0a0;
     --color-accent: #ffffff;
+    --color-axis: #303030;
+
     --nuclide-tile-size: 48px;
---nuclide-tile-gap: 2px;
+    --nuclide-tile-gap: 2px;
+
+    --chart-axis-width: 34px;
+    --chart-axis-height: 30px;
 }
 
 /* Global styles */
@@ -53,12 +59,82 @@ main {
 
 /* Nuclide chart and details */
 
+#nuclide-chart-section,
+#nuclide-details {
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    min-width: 0;
+}
+
+/* Chart frame */
+
+#chart-frame {
+    display: grid;
+
+    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+
+    gap: 8px;
+}
+
+/* Chart axis titles */
+
+.chart-axis-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-text-secondary);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    user-select: none;
+}
+
+.chart-axis-title-z {
+    grid-column: 1;
+    grid-row: 1;
+
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.chart-axis-title-n {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* Chart viewport */
+
+#chart-viewport {
+    grid-column: 2;
+    grid-row: 1;
+
+    position: relative;
+
+    width: 100%;
+    height: 600px;
+
+    overflow: auto;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+}
+
 /* Nuclide chart */
 
 #nuclide-chart {
     display: grid;
-    grid-template-columns: repeat(12, var(--nuclide-tile-size));
+
+    grid-template-columns: var(--chart-axis-width);
+
+    grid-auto-columns: var(--nuclide-tile-size);
+    grid-auto-rows: var(--nuclide-tile-size);
+
     gap: var(--nuclide-tile-gap);
+
     width: max-content;
     transform-origin: 0 0;
 }
@@ -90,23 +166,48 @@ main {
     color: var(--color-text);
 }
 
-/* Chart viewport */
+/* Chart axes */
 
-#chart-viewport {
-    position: relative;
-    width: 100%;
-    height: 600px;
-    overflow: hidden;
-    background-color: var(--color-background);
-    border: 1px solid var(--color-border);
+.chart-axis-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--color-axis);
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+
+    user-select: none;
 }
 
-/* Nuclide chart */
+.chart-axis-z {
+    position: sticky;
+    left: 0;
+    z-index: 2;
 
-#nuclide-chart {
-    display: grid;
-    width: max-content;
-    transform-origin: 0 0;
+    width: var(--chart-axis-width);
+}
+
+.chart-axis-n {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+
+    height: var(--chart-axis-height);
+}
+
+.chart-axis-corner {
+    position: sticky;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+
+    background-color: var(--color-border);
+    color: var(--color-accent);
+    font-size: 11px;
 }
 
 /* Footer */

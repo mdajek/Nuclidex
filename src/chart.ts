@@ -1,122 +1,166 @@
-
-import type {
-    BasicNuclide
-} from "./types/basicNuclide.js";
+import type { BasicNuclide } from "./types/basicNuclide.js";
 
 interface GridPosition {
-    column: number;
-    row: number;
+  column: number;
+  row: number;
 }
 
 // Calculate the grid position of a nuclide
 
 function getNuclidePosition(
-    nuclide: BasicNuclide,
-    maxAtomicNumber: number
+  nuclide: BasicNuclide,
+  maxAtomicNumber: number,
 ): GridPosition {
-
-    return {
-        column: nuclide.neutronNumber + 1,
-        row: maxAtomicNumber - nuclide.atomicNumber + 1
-    };
+  return {
+    column: nuclide.neutronNumber + 2,
+    row: maxAtomicNumber - nuclide.atomicNumber + 1,
+  };
 }
 
 // Create an individual nuclide tile
 
-function createNuclideTile(
-    nuclide: BasicNuclide
+function createNuclideTile(nuclide: BasicNuclide): HTMLDivElement {
+  const tile = document.createElement("div");
+
+  tile.className = "nuclide-tile";
+
+  const massNumber = document.createElement("span");
+
+  massNumber.className = "nuclide-mass-number";
+  massNumber.textContent = String(nuclide.massNumber);
+
+  const symbol = document.createElement("span");
+
+  symbol.className = "nuclide-symbol";
+  symbol.textContent = nuclide.symbol;
+
+  tile.append(massNumber, symbol);
+
+  return tile;
+}
+
+// Create an individual axis label
+
+function createAxisLabel(
+  value: number | string,
+  column: number,
+  row: number,
 ): HTMLDivElement {
+  const label = document.createElement("div");
 
-    const tile = document.createElement("div");
+  label.className = "chart-axis-label";
+  label.textContent = String(value);
 
-    tile.className = "nuclide-tile";
+  label.style.gridColumnStart = String(column);
+  label.style.gridRowStart = String(row);
 
-    const massNumber = document.createElement("span");
+  return label;
+}
 
-    massNumber.className = "nuclide-mass-number";
-    massNumber.textContent = String(nuclide.massNumber);
+// Generate chart axes
 
-    const symbol = document.createElement("span");
+function renderChartAxes(
+  fragment: DocumentFragment,
+  maxAtomicNumber: number,
+  maxNeutronNumber: number,
+): void {
+  // Proton number axis (Z)
 
-    symbol.className = "nuclide-symbol";
-    symbol.textContent = nuclide.symbol;
+  for (let z = 0; z <= maxAtomicNumber; z++) {
+    const label = createAxisLabel(z, 1, maxAtomicNumber - z + 1);
 
-    tile.append(massNumber, symbol);
+    label.classList.add("chart-axis-z");
 
-    return tile;
+    fragment.appendChild(label);
+  }
+
+  // Neutron number axis (N)
+
+  for (let n = 0; n <= maxNeutronNumber; n++) {
+    const label = createAxisLabel(n, n + 2, maxAtomicNumber + 2);
+
+    label.classList.add("chart-axis-n");
+
+    fragment.appendChild(label);
+  }
+
+  // Axis intersection
+
+  const corner = createAxisLabel("Z/N", 1, maxAtomicNumber + 2);
+
+  corner.classList.add("chart-axis-corner");
+
+  fragment.appendChild(corner);
 }
 
 // Render the complete nuclide chart
 
-export function renderNuclideChart(
-    nuclides: readonly BasicNuclide[]
-): void {
+export function renderNuclideChart(nuclides: readonly BasicNuclide[]): void {
+  const chart = document.getElementById("nuclide-chart");
 
-    const chart = document.getElementById("nuclide-chart");
+  if (!chart) {
+    throw new Error("Nuclide chart container not found.");
+  }
 
-    if (!chart) {
-        throw new Error("Nuclide chart container not found.");
-    }
+  console.log("Rendering nuclide chart...");
 
-    console.log("Rendering nuclide chart...");
+  console.log("Nuclides available:", nuclides.length);
 
-    console.log(
-        "Nuclides available:",
-        nuclides.length
-    );
+  // Determine chart boundaries
 
-    // Determine the maximum atomic number
+  const maxAtomicNumber = nuclides.reduce(
+    (max, nuclide) => Math.max(max, nuclide.atomicNumber),
+    0,
+  );
 
-    const maxAtomicNumber = nuclides.reduce(
-        (max, nuclide) => Math.max(
-            max,
-            nuclide.atomicNumber
-        ),
-        0
-    );
+  const maxNeutronNumber = nuclides.reduce(
+    (max, nuclide) => Math.max(max, nuclide.neutronNumber),
+    0,
+  );
 
-    console.log(
-        "Maximum atomic number:",
-        maxAtomicNumber
-    );
+  console.log("Maximum atomic number:", maxAtomicNumber);
 
-    // Create a document fragment
+  console.log("Maximum neutron number:", maxNeutronNumber);
 
-    const fragment = document.createDocumentFragment();
+  // Create a document fragment
 
-    // Generate and position nuclide tiles
+  // Configure chart grid dimensions
 
-    for (const nuclide of nuclides) {
+  chart.style.gridTemplateRows = `repeat(${maxAtomicNumber + 1}, var(--nuclide-tile-size)) var(--chart-axis-height)`;
 
-        const tile = createNuclideTile(nuclide);
+  // Create a document fragment
 
-        const position = getNuclidePosition(
-            nuclide,
-            maxAtomicNumber
-        );
+  const fragment = document.createDocumentFragment();
 
-        tile.style.gridColumnStart = String(position.column);
-        tile.style.gridRowStart = String(position.row);
+  // Generate chart axes
 
-        fragment.appendChild(tile);
-    }
+  renderChartAxes(fragment, maxAtomicNumber, maxNeutronNumber);
 
-    // Insert the tiles into the chart
+  // Generate and position nuclide tiles
 
-    chart.replaceChildren(fragment);
+  for (const nuclide of nuclides) {
+    const tile = createNuclideTile(nuclide);
 
-    // Set the initial viewport position
+    const position = getNuclidePosition(nuclide, maxAtomicNumber);
 
-    const viewport = document.getElementById("chart-viewport");
+    tile.style.gridColumnStart = String(position.column);
+    tile.style.gridRowStart = String(position.row);
 
-    if (viewport) {
+    fragment.appendChild(tile);
+  }
 
-        viewport.scrollLeft = 0;
-        viewport.scrollTop = viewport.scrollHeight;
-    }
+  // Insert the tiles and axes into the chart
 
-    console.log(
-        "Nuclide tiles rendered:",
-        nuclides.length
-    );
+  chart.replaceChildren(fragment);
+
+  // Set the initial viewport position
+
+  const viewport = document.getElementById("chart-viewport");
+
+  if (viewport) {
+    viewport.scrollLeft = 0;
+    viewport.scrollTop = viewport.scrollHeight;
+  }
+
+  console.log("Nuclide tiles rendered:", nuclides.length);
 }
