@@ -1,4 +1,3 @@
-
 import { loadNuclearData } from "./data/dataLoader.js";
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
 
@@ -7,6 +6,7 @@ import { renderDecayLegend } from "./utils/renderDecayLegend.js";
 
 import { initializeChartPanning } from "./interaction/chartPanning.js";
 import { initializeChartZoom } from "./interaction/chartZoom.js";
+import { initializeChartInteraction } from "./interaction/chartInteraction.js";
 
 const appName = "Nuclidex";
 const appVersion = "0.1.0";
@@ -39,30 +39,15 @@ async function initializeApp(): Promise<void> {
 
     // Verify repository access
 
-    console.log(
-      "Xe-135 ground state:",
-      repository.getGroundState(54, 135),
-    );
+    console.log("Xe-135 ground state:", repository.getGroundState(54, 135));
 
-    console.log(
-      "Xe-135 isomers:",
-      repository.getIsomers(54, 135),
-    );
+    console.log("Xe-135 isomers:", repository.getIsomers(54, 135));
 
-    console.log(
-      "Xe-135 energy levels:",
-      repository.getEnergyLevels(54, 135),
-    );
+    console.log("Xe-135 energy levels:", repository.getEnergyLevels(54, 135));
 
-    console.log(
-      "U-238 basic data:",
-      repository.getBasicNuclide(92, 238),
-    );
+    console.log("U-238 basic data:", repository.getBasicNuclide(92, 238));
 
-    console.log(
-      "Xe-133n:",
-      repository.getNuclide(54, 133, 2),
-    );
+    console.log("Xe-133n:", repository.getNuclide(54, 133, 2));
 
     // Render the nuclide chart
 
@@ -76,6 +61,7 @@ async function initializeApp(): Promise<void> {
 
     initializeChartPanning();
     initializeChartZoom();
+    initializeChartInteraction(repository);
 
     console.log("Application initialized successfully.");
   } catch (error) {

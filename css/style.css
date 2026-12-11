@@ -856,6 +856,41 @@ footer {
 
 /* Show element labels at reduced detail levels */
 
+#nuclide-chart[data-detail-level="mass"][data-row-labels="visible"]
+  .chart-element-row-label,
+#nuclide-chart[data-detail-level="overview"][data-row-labels="visible"]
+  .chart-element-row-label {
+  display: block;
+}
+
+/* Element labels for rows close to the Z axis */
+
+#nuclide-chart[data-detail-level="mass"][data-row-labels="visible"]
+  .chart-axis-z[data-row-symbol],
+#nuclide-chart[data-detail-level="overview"][data-row-labels="visible"]
+  .chart-axis-z[data-row-symbol] {
+  font-size: 0;
+}
+
+#nuclide-chart[data-detail-level="mass"][data-row-labels="visible"]
+  .chart-axis-z[data-row-symbol]::after,
+#nuclide-chart[data-detail-level="overview"][data-row-labels="visible"]
+  .chart-axis-z[data-row-symbol]::after {
+  content: attr(data-row-symbol);
+
+  font-size: min(
+    12px,
+    calc(30px * var(--chart-zoom))
+  );
+
+  line-height: 1;
+  font-weight: bold;
+
+  color: var(--color-text-secondary);
+}
+
+/* Show element labels at reduced detail levels */
+
 #nuclide-chart[data-detail-level="mass"]
   .chart-element-row-label,
 #nuclide-chart[data-detail-level="overview"]
@@ -887,4 +922,30 @@ footer {
   font-weight: bold;
 
   color: var(--color-text-secondary);
+}
+
+/* Nuclide tile interactions */
+
+.nuclide-tile {
+  cursor: pointer;
+}
+
+#chart-viewport.is-panning .nuclide-tile {
+  cursor: grabbing;
+}
+
+/* Isomer interactions */
+
+.nuclide-isomer {
+  cursor: pointer;
+}
+
+.nuclide-isomer:hover {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+#chart-viewport.is-panning .nuclide-isomer {
+  cursor: grabbing;
+  outline: none;
 }

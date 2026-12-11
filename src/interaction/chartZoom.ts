@@ -5,41 +5,50 @@ const ZOOM_FACTOR = 1.2;
 
 const FULL_DETAIL_ZOOM = 0.75;
 const MASS_NUMBER_ZOOM = 0.35;
+const ROW_LABELS_MIN_ZOOM = 0.16;
 
 const ZOOM_TOLERANCE = 0.000001;
 
 // Initialize chart zoom
 
 export function initializeChartZoom(): void {
-  const viewport = document.getElementById("chart-viewport");
-  const chart = document.getElementById("nuclide-chart");
+
+  // Retrieve required chart elements
+
+  function getRequiredElement<T extends HTMLElement>(
+    selector: string,
+  ): T {
+    const element = document.querySelector<T>(selector);
+
+    if (element === null) {
+      throw new Error(
+        `Required element not found: ${selector}`,
+      );
+    }
+
+    return element;
+  }
+
+  const viewport =
+    getRequiredElement<HTMLElement>("#chart-viewport");
+
+  const chart =
+    getRequiredElement<HTMLElement>("#nuclide-chart");
 
   const zoomInButton =
-    document.querySelector<HTMLButtonElement>("#chart-zoom-in");
+    getRequiredElement<HTMLButtonElement>("#chart-zoom-in");
 
   const zoomOutButton =
-    document.querySelector<HTMLButtonElement>("#chart-zoom-out");
+    getRequiredElement<HTMLButtonElement>("#chart-zoom-out");
 
   const resetButton =
-    document.querySelector<HTMLButtonElement>("#chart-zoom-reset");
+    getRequiredElement<HTMLButtonElement>("#chart-zoom-reset");
 
   const fitButton =
-    document.querySelector<HTMLButtonElement>("#chart-zoom-fit");
+    getRequiredElement<HTMLButtonElement>("#chart-zoom-fit");
 
   const indicator =
-    document.getElementById("chart-zoom-indicator");
-
-  if (
-    !viewport ||
-    !chart ||
-    !zoomInButton ||
-    !zoomOutButton ||
-    !resetButton ||
-    !fitButton ||
-    !indicator
-  ) {
-    throw new Error("Chart zoom elements not found.");
-  }
+    getRequiredElement<HTMLElement>("#chart-zoom-indicator");
 
   let currentZoom = DEFAULT_ZOOM;
 
@@ -47,12 +56,19 @@ export function initializeChartZoom(): void {
 
   function updateDetailLevel(): void {
     if (currentZoom >= FULL_DETAIL_ZOOM) {
-      chart!.dataset.detailLevel = "full";
+      chart.dataset.detailLevel = "full";
     } else if (currentZoom >= MASS_NUMBER_ZOOM) {
-      chart!.dataset.detailLevel = "mass";
+      chart.dataset.detailLevel = "mass";
     } else {
-      chart!.dataset.detailLevel = "overview";
+      chart.dataset.detailLevel = "overview";
     }
+
+    // Control element row label visibility
+
+    chart.dataset.rowLabels =
+      currentZoom > ROW_LABELS_MIN_ZOOM
+        ? "visible"
+        : "hidden";
   }
 
   // Apply the initial zoom
@@ -68,20 +84,23 @@ export function initializeChartZoom(): void {
 
   // Store the original chart dimensions
 
-  const baseWidth = chart.getBoundingClientRect().width;
-  const baseHeight = chart.getBoundingClientRect().height;
+  const baseWidth =
+    chart.getBoundingClientRect().width;
+
+  const baseHeight =
+    chart.getBoundingClientRect().height;
 
   // Calculate the minimum zoom
 
   function getFitZoom(): number {
     const availableWidth = Math.max(
       1,
-      viewport!.clientWidth - 4,
+      viewport.clientWidth - 4,
     );
 
     const availableHeight = Math.max(
       1,
-      viewport!.clientHeight - 4,
+      viewport.clientHeight - 4,
     );
 
     return Math.min(
@@ -96,18 +115,18 @@ export function initializeChartZoom(): void {
   function updateControls(): void {
     const percentage = currentZoom * 100;
 
-    indicator!.textContent =
+    indicator.textContent =
       percentage < 10
         ? `${percentage.toFixed(1)}%`
         : `${Math.round(percentage)}%`;
 
-    zoomInButton!.disabled =
+    zoomInButton.disabled =
       currentZoom >= MAX_ZOOM - ZOOM_TOLERANCE;
 
-    zoomOutButton!.disabled =
+    zoomOutButton.disabled =
       currentZoom <= getFitZoom() + ZOOM_TOLERANCE;
 
-    resetButton!.disabled =
+    resetButton.disabled =
       Math.abs(currentZoom - DEFAULT_ZOOM) <
       ZOOM_TOLERANCE;
   }
@@ -119,7 +138,7 @@ export function initializeChartZoom(): void {
     anchorX: number,
     anchorY: number,
   ): void {
-    if (viewport!.classList.contains("is-panning")) {
+    if (viewport.classList.contains("is-panning")) {
       return;
     }
 
@@ -139,26 +158,30 @@ export function initializeChartZoom(): void {
     // Preserve the selected chart position
 
     const chartX =
-      (viewport!.scrollLeft + anchorX) / currentZoom;
+      (viewport.scrollLeft + anchorX) / currentZoom;
 
     const chartY =
-      (viewport!.scrollTop + anchorY) / currentZoom;
+      (viewport.scrollTop + anchorY) / currentZoom;
+
+    // Apply the new zoom level
 
     currentZoom = nextZoom;
 
-    chart!.style.setProperty(
+    chart.style.setProperty(
       "--chart-zoom",
       String(currentZoom),
     );
 
-    chart!.dataset.zoom = String(currentZoom);
+    chart.dataset.zoom = String(currentZoom);
 
     updateDetailLevel();
 
-    viewport!.scrollLeft =
+    // Restore the selected chart position
+
+    viewport.scrollLeft =
       chartX * currentZoom - anchorX;
 
-    viewport!.scrollTop =
+    viewport.scrollTop =
       chartY * currentZoom - anchorY;
 
     updateControls();
@@ -166,11 +189,13 @@ export function initializeChartZoom(): void {
 
   // Zoom relative to the viewport center
 
-  function zoomAtCenter(requestedZoom: number): void {
+  function zoomAtCenter(
+    requestedZoom: number,
+  ): void {
     setZoom(
       requestedZoom,
-      viewport!.clientWidth / 2,
-      viewport!.clientHeight / 2,
+      viewport.clientWidth / 2,
+      viewport.clientHeight / 2,
     );
   }
 
@@ -196,12 +221,20 @@ export function initializeChartZoom(): void {
       const rect = viewport.getBoundingClientRect();
 
       const mouseX =
-        event.clientX - rect.left - viewport.clientLeft;
+        event.clientX -
+        rect.left -
+        viewport.clientLeft;
 
       const mouseY =
-        event.clientY - rect.top - viewport.clientTop;
+        event.clientY -
+        rect.top -
+        viewport.clientTop;
 
-      setZoom(requestedZoom, mouseX, mouseY);
+      setZoom(
+        requestedZoom,
+        mouseX,
+        mouseY,
+      );
     },
     { passive: false },
   );
@@ -209,13 +242,17 @@ export function initializeChartZoom(): void {
   // Zoom in button
 
   zoomInButton.addEventListener("click", () => {
-    zoomAtCenter(currentZoom * ZOOM_FACTOR);
+    zoomAtCenter(
+      currentZoom * ZOOM_FACTOR,
+    );
   });
 
   // Zoom out button
 
   zoomOutButton.addEventListener("click", () => {
-    zoomAtCenter(currentZoom / ZOOM_FACTOR);
+    zoomAtCenter(
+      currentZoom / ZOOM_FACTOR,
+    );
   });
 
   // Reset zoom button
