@@ -1206,3 +1206,192 @@ footer {
   outline: 1px solid var(--color-accent);
   outline-offset: 0;
 }
+
+
+/* Nuclide details panel */
+
+#nuclide-details-content {
+  max-height: 780px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-color: #606060 var(--color-background);
+}
+
+/* Details header */
+
+.nuclide-details-header {
+  display: flex;
+
+  align-items: center;
+  gap: 16px;
+
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nuclide-details-header h3 {
+  margin: 0 0 6px;
+
+  font-size: 22px;
+  color: var(--color-accent);
+}
+
+.nuclide-details-header p {
+  margin: 0;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* Nuclear notation */
+
+.nuclide-details-notation {
+  display: grid;
+
+  grid-template-columns: auto auto;
+  grid-template-rows: 1fr 1fr;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0 3px;
+
+  min-width: 82px;
+  min-height: 82px;
+
+  padding: 8px;
+
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+}
+
+.nuclide-details-notation sup {
+  grid-column: 1;
+  grid-row: 1;
+
+  align-self: end;
+
+  font-size: 13px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.nuclide-details-notation sub {
+  grid-column: 1;
+  grid-row: 2;
+
+  align-self: start;
+
+  font-size: 13px;
+  text-align: right;
+}
+
+.nuclide-details-notation span {
+  grid-column: 2;
+  grid-row: 1 / -1;
+
+  font-size: 32px;
+  font-weight: bold;
+
+  color: var(--color-accent);
+}
+
+/* Expandable details sections */
+
+.nuclide-details-section {
+  margin-top: 12px;
+
+  border: 1px solid var(--color-border);
+}
+
+.nuclide-details-section > summary {
+  padding: 10px;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  cursor: pointer;
+}
+
+.nuclide-details-section > summary:hover {
+  background-color: #383838;
+}
+
+.nuclide-details-section
+  .nuclide-details-section {
+  margin: 6px;
+}
+
+/* Property tables */
+
+.nuclide-property-table {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  margin: 0;
+
+  font-size: 12px;
+}
+
+.nuclide-property-table dt,
+.nuclide-property-table dd {
+  min-width: 0;
+
+  margin: 0;
+  padding: 8px;
+
+  border-bottom: 1px solid var(--color-border);
+
+  overflow-wrap: anywhere;
+}
+
+.nuclide-property-table dt {
+  color: var(--color-text-secondary);
+}
+
+.nuclide-property-table dd {
+  text-align: right;
+
+  color: var(--color-text);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.nuclide-property-table dt:nth-last-child(2),
+.nuclide-property-table dd:last-child {
+  border-bottom: none;
+}
+
+/* Energy level list */
+
+.nuclide-energy-level-list {
+  max-height: 350px;
+
+  overflow-y: auto;
+}
+
+.nuclide-energy-level-list
+  .nuclide-property-table {
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* Empty and unavailable data */
+
+.nuclide-details-empty,
+.nuclide-details-message {
+  padding: 12px;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  color: var(--color-text-secondary);
+}

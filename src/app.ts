@@ -1,16 +1,14 @@
 
 import { loadNuclearData } from "./data/dataLoader.js";
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
-
 import { renderNuclideChart } from "./chart.js";
 import { renderDecayLegend } from "./utils/renderDecayLegend.js";
-
 import { initializeChartPanning } from "./interaction/chartPanning.js";
 import { initializeChartZoom } from "./interaction/chartZoom.js";
 import { initializeChartInteraction } from "./interaction/chartInteraction.js";
 import { initializeChartSelection } from "./interaction/chartSelection.js";
-
 import { initializeNuclideSearch } from "./search/initializeNuclideSearch.js";
+import { initializeNuclideDetails } from "./details/nuclideDetails.js";
 
 const appName = "Nuclidex";
 const appVersion = "0.1.0";
@@ -86,6 +84,7 @@ async function initializeApp(): Promise<void> {
     // Initialize nuclide search
 
     initializeNuclideSearch(repository);
+    initializeNuclideDetails(repository);
 
     console.log("Application initialized successfully.");
 
