@@ -343,7 +343,85 @@ export function createDecayArrowLayer(
                 startOffset +
                 availableDistance / 2;
 
-            // Scale chevrons to the available space
+            // Handle adjacent nuclides
+
+            const gapX =
+                Math.abs(dx) -
+                (parent.width + daughter.width) / 2;
+
+            const gapY =
+                Math.abs(dy) -
+                (parent.height + daughter.height) / 2;
+
+            const sameRow =
+                Math.abs(dy) < 0.5;
+
+            const sameColumn =
+                Math.abs(dx) < 0.5;
+
+            const nearX =
+                gapX >= -0.5 &&
+                gapX <= parent.width * 0.12;
+
+            const nearY =
+                gapY >= -0.5 &&
+                gapY <= parent.height * 0.12;
+
+            const adjacent =
+                (nearX && nearY) ||
+                (sameRow && nearX) ||
+                (sameColumn && nearY);
+
+            if (adjacent) {
+
+                const x =
+                    (parent.x + daughter.x) / 2;
+
+                const y =
+                    (parent.y + daughter.y) / 2;
+
+                const size = Math.min(
+                    14,
+                    parent.width * 0.16,
+                    daughter.width * 0.16
+                );
+
+                const group = document.createElementNS(
+                    SVG_NS,
+                    "g"
+                );
+
+                group.classList.add("decay-arrow");
+
+                group.appendChild(
+                    createChevron(
+                        x,
+                        y,
+                        angle,
+                        size
+                    )
+                );
+
+                arrows.appendChild(group);
+
+                if (
+                    parent.width >= MIN_LABEL_TILE_SIZE
+                ) {
+
+                    createLabel(
+                        target,
+                        x,
+                        y,
+                        ux,
+                        uy,
+                        size
+                    );
+                }
+
+                continue;
+            }
+
+// Scale chevrons to the available space
 
             const size = Math.min(
                 14,
