@@ -19,6 +19,43 @@
         <h2>Chart of Nuclides</h2>
 
 
+<!-- Nuclide search -->
+
+<div id="nuclide-search">
+
+  <form id="nuclide-search-form" role="search">
+
+    <input
+      id="nuclide-search-input"
+      type="search"
+      placeholder="Search nuclide (e.g. Xe-135)"
+      aria-label="Search nuclide"
+      autocomplete="off"
+      spellcheck="false"
+    />
+
+    <button
+      id="nuclide-search-button"
+      type="submit"
+    >
+      Search
+    </button>
+
+  </form>
+
+  <div
+    id="nuclide-search-results"
+    hidden
+  ></div>
+
+  <div
+    id="nuclide-search-status"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+</div>
+
 <div id="chart-toolbar">
 
   <div class="chart-zoom-controls">

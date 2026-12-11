@@ -1,17 +1,16 @@
 
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
+import type { NuclideSelection } from "../types/nuclideSelection.js";
 
-import type {
-  NuclideSelection,
-  NuclideSelectionEvent,
-} from "../types/nuclideSelection.js";
+import { dispatchNuclideSelection } from "./dispatchNuclideSelection.js";
 
 // Initialize nuclide tile interactions
 
 export function initializeChartInteraction(
   repository: NuclearDataRepository,
 ): void {
-  const chart = document.getElementById("nuclide-chart");
+  const chart =
+    document.getElementById("nuclide-chart");
 
   if (!chart) {
     throw new Error("Nuclide chart not found.");
@@ -29,9 +28,10 @@ export function initializeChartInteraction(
 
     // Identify the selected nuclide tile
 
-    const tile = event.target.closest<HTMLDivElement>(
-      ".nuclide-tile",
-    );
+    const tile =
+      event.target.closest<HTMLDivElement>(
+        ".nuclide-tile",
+      );
 
     if (!tile || !chart.contains(tile)) {
       return;
@@ -39,14 +39,18 @@ export function initializeChartInteraction(
 
     // Identify the selected isomer
 
-    const isomer = event.target.closest<HTMLDivElement>(
-      ".nuclide-isomer",
-    );
+    const isomer =
+      event.target.closest<HTMLDivElement>(
+        ".nuclide-isomer",
+      );
 
     // Retrieve identification data
 
-    const atomicNumber = Number(tile.dataset.atomicNumber);
-    const massNumber = Number(tile.dataset.massNumber);
+    const atomicNumber =
+      Number(tile.dataset.atomicNumber);
+
+    const massNumber =
+      Number(tile.dataset.massNumber);
 
     const stateIndex = isomer
       ? Number(isomer.dataset.stateIndex)
@@ -64,34 +68,48 @@ export function initializeChartInteraction(
       stateIndex < 0 ||
       (isomer !== null && stateIndex === 0)
     ) {
-      console.warn("Invalid nuclear state identification.");
+      console.warn(
+        "Invalid nuclear state identification.",
+      );
+
       return;
     }
 
     // Retrieve basic nuclide data
 
-    const basicNuclide = repository.getBasicNuclide(
-      atomicNumber,
-      massNumber,
-    );
+    const basicNuclide =
+      repository.getBasicNuclide(
+        atomicNumber,
+        massNumber,
+      );
 
     if (basicNuclide === undefined) {
-      console.warn("Basic nuclide data not found.");
+      console.warn(
+        "Basic nuclide data not found.",
+      );
+
       return;
     }
 
     // Retrieve detailed nuclear state data
 
-    const nuclearState = repository.getNuclide(
-      atomicNumber,
-      massNumber,
-      stateIndex,
-    );
+    const nuclearState =
+      repository.getNuclide(
+        atomicNumber,
+        massNumber,
+        stateIndex,
+      );
 
     // Validate isomer availability
 
-    if (stateIndex > 0 && nuclearState === undefined) {
-      console.warn("Selected isomer data not found.");
+    if (
+      stateIndex > 0 &&
+      nuclearState === undefined
+    ) {
+      console.warn(
+        "Selected isomer data not found.",
+      );
+
       return;
     }
 
@@ -121,16 +139,7 @@ export function initializeChartInteraction(
 
     // Dispatch the selection event
 
-    const selectionEvent: NuclideSelectionEvent =
-      new CustomEvent<NuclideSelection>(
-        "nuclide-selected",
-        {
-          detail: selection,
-          bubbles: true,
-        },
-      );
-
-    chart.dispatchEvent(selectionEvent);
+    dispatchNuclideSelection(selection);
 
     // Display selection information
 

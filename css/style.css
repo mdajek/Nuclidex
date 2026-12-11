@@ -949,3 +949,194 @@ footer {
   cursor: grabbing;
   outline: none;
 }
+
+
+/* Nuclide search */
+
+#nuclide-search {
+  position: relative;
+
+  margin-bottom: 12px;
+}
+
+#nuclide-search-form {
+  display: flex;
+
+  gap: 4px;
+}
+
+/* Search input */
+
+#nuclide-search-input {
+  flex: 1;
+  min-width: 0;
+
+  height: 36px;
+  padding: 0 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+
+  outline: none;
+}
+
+#nuclide-search-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+#nuclide-search-input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Search button */
+
+#nuclide-search-button {
+  height: 36px;
+  padding: 0 16px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+
+  cursor: pointer;
+}
+
+#nuclide-search-button:hover {
+  background-color: #383838;
+  border-color: #808080;
+}
+
+#nuclide-search-button:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Search results */
+
+#nuclide-search-results {
+  position: absolute;
+
+  top: 36px;
+  left: 0;
+  right: 0;
+
+  max-height: 280px;
+  overflow-y: auto;
+
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+
+  z-index: 20;
+}
+
+/* Search status */
+
+#nuclide-search-status {
+  font-size: 12px;
+
+  color: var(--color-text-secondary);
+}
+
+#nuclide-search-status:not(:empty) {
+  margin-top: 6px;
+}
+
+
+/* Individual nuclide search results */
+
+.nuclide-search-result {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+
+  gap: 4px 12px;
+
+  width: 100%;
+
+  padding: 10px 12px;
+
+  font-family: inherit;
+  text-align: left;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+
+  cursor: pointer;
+}
+
+.nuclide-search-result:last-child {
+  border-bottom: none;
+}
+
+.nuclide-search-result:hover {
+  background-color: #383838;
+}
+
+.nuclide-search-result:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+/* Nuclide designation */
+
+.nuclide-search-result-designation {
+  grid-column: 1;
+  grid-row: 1;
+
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Nuclear coordinates */
+
+.nuclide-search-result-coordinates {
+  grid-column: 2;
+  grid-row: 1;
+
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+
+  color: var(--color-text-secondary);
+}
+
+/* Nuclear data availability */
+
+.nuclide-search-result-status {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  font-size: 11px;
+
+  color: var(--color-text-secondary);
+}
+
+.nuclide-search-result-status[data-status="detailed"] {
+  color: var(--color-text);
+}
+
+.nuclide-search-result-status[data-status="basic-only"] {
+  color: var(--color-text-secondary);
+}
+
+/* Hidden search results */
+
+#nuclide-search-results[hidden] {
+  display: none;
+}
