@@ -10,6 +10,10 @@ import { initializeNuclideSearch } from "./search/initializeNuclideSearch.js";
 import { initializeNuclideDetails } from "./details/nuclideDetails.js";
 import { renderFooter } from "./utils/renderFooter.js";
 
+import {
+    initializeDecayVisualization
+} from "./visualization/initializeDecayVisualization.js";
+
 const appName = "Nuclidex";
 const appVersion = "0.2.0";
 
@@ -70,6 +74,7 @@ async function initializeApp(): Promise<void> {
 
     initializeNuclideSearch(repository);
     initializeNuclideDetails(repository);
+    initializeDecayVisualization(repository);
 
     // Render application footer
 
