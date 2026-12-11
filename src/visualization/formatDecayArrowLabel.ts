@@ -1,8 +1,15 @@
 import type { Decay } from "../types/decay.js";
 import type { Nuclide } from "../types/nuclide.js";
 
-import { formatDecayModes } from "../utils/formatDecayModes.js";
-import { formatMeasurement } from "../utils/formatMeasurement.js";
+import {
+    formatDecayModes
+} from "../utils/formatDecayModes.js";
+
+import {
+    formatBranchingRatio
+} from "../utils/formatBranchingRatio.js";
+
+// Format the decay arrow label
 
 export function formatDecayArrowLabel(
     parent: Nuclide,
@@ -14,11 +21,11 @@ export function formatDecayArrowLabel(
         decays: [decay]
     });
 
-    const branchingRatio = formatMeasurement(
-        decay.branchingRatio,
-        "%",
-        100
-    );
+    const branchingRatio =
+        formatBranchingRatio(
+            parent,
+            decay
+        );
 
     return `${symbol} | ${branchingRatio}`;
 }

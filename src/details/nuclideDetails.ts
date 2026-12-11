@@ -1,3 +1,4 @@
+import { isUnconfirmedDecay } from "../utils/formatBranchingRatio.js";
 import { createDecayEquation } from "../visualization/createDecayEquation.js";
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
 import type { NuclideSelection } from "../types/nuclideSelection.js";
@@ -253,6 +254,19 @@ export function initializeNuclideDetails(
         "Reported branching ratio",
         formatMeasurement(decay.branchingRatio, "%", 100),
       );
+
+      if (isUnconfirmedDecay(state, decay)) {
+        addProperty(
+          table,
+          "Decay status",
+          "Unconfirmed"
+        );
+
+        addMessage(
+          decayDetails,
+          "The source reports a branching ratio of 0% and a lower half-life limit. This does not establish a measured decay probability."
+        );
+      }
 
       addProperty(table, "Q-value", formatMeasurement(decay.qValueKeV, "keV"));
 
