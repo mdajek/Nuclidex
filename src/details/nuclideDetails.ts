@@ -288,6 +288,131 @@ export function initializeNuclideDetails(
       }
     }
 
+    // Supplementary decay reports
+
+    let supplementarySection: HTMLDetailsElement | undefined;
+
+    for (const report of state.decayReports ?? []) {
+
+      for (const entry of report.entries) {
+
+        if (
+          entry.kind !== "decay" ||
+          entry.mode === undefined ||
+          entry.mode === "unknown"
+        ) {
+          continue;
+        }
+
+        if (
+          entry.status !== "reported" &&
+          entry.status !== "unknown-intensity" &&
+          entry.status !== "possible"
+        ) {
+          continue;
+        }
+
+        // Avoid duplicating primary decay channels
+
+        if (
+          state.decays?.some(
+            decay => decay.mode === entry.mode
+          )
+        ) {
+          continue;
+        }
+
+        if (supplementarySection === undefined) {
+
+          supplementarySection = createSection(
+            decaySection,
+            "Supplementary decay reports",
+            false
+          );
+        }
+
+        const reportedDecay = {
+          mode: entry.mode,
+          sourceMode: entry.sourceMode,
+
+          ...(entry.intensity !== undefined
+            ? { branchingRatio: entry.intensity }
+            : {})
+        };
+
+        const title =
+          entry.status === "possible"
+            ? `${entry.mode} (possible)`
+            : entry.mode;
+
+        const decayDetails = createSection(
+          supplementarySection,
+          title,
+          false
+        );
+
+        decayDetails.appendChild(
+          createDecayEquation(
+            state,
+            reportedDecay,
+            repository
+          )
+        );
+
+        const table = createPropertyTable(
+          decayDetails
+        );
+
+        addProperty(
+          table,
+          "Source",
+          report.sourceId
+        );
+
+        addProperty(
+          table,
+          "Record ID",
+          report.recordId
+        );
+
+        addProperty(
+          table,
+          "Source mode",
+          entry.sourceMode
+        );
+
+        addProperty(
+          table,
+          "Report status",
+          entry.status
+        );
+
+        addProperty(
+          table,
+          "Reported branching ratio",
+          formatMeasurement(
+            entry.intensity,
+            "%",
+            100
+          )
+        );
+
+        addProperty(
+          table,
+          "Original report",
+          entry.raw
+        );
+
+        if (entry.status === "possible") {
+
+          addMessage(
+            decayDetails,
+            "Possible decay channel. Experimental confirmation is not established by this report."
+          );
+        }
+      }
+    }
+
     // Mass and binding energy
 
     const massSection = createSection(panel, "Mass and binding energy", false);
