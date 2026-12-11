@@ -9,35 +9,34 @@
   --color-accent: #ffffff;
   --color-axis: #303030;
 
-
   /* Decay mode colors */
 
-  --decay-color-alpha: #C5A83C;
+  --decay-color-alpha: #c5a83c;
 
-  --decay-color-beta-minus: #32699F;
-  --decay-color-beta-plus: #A44747;
+  --decay-color-beta-minus: #32699f;
+  --decay-color-beta-plus: #a44747;
 
   --decay-color-electron-capture: #438557;
 
-  --decay-color-double-beta-minus: #28466F;
+  --decay-color-double-beta-minus: #28466f;
   --decay-color-double-beta-plus: #783747;
-  --decay-color-double-electron-capture: #315A38;
+  --decay-color-double-electron-capture: #315a38;
 
   --decay-color-double-beta-plus-family: #875267;
 
-  --decay-color-electron-capture-beta-plus: #72613E;
-  --decay-color-electron-capture-beta-plus-combined: #84604D;
+  --decay-color-electron-capture-beta-plus: #72613e;
+  --decay-color-electron-capture-beta-plus-combined: #84604d;
 
-  --decay-color-proton-emission: #AF6834;
-  --decay-color-neutron-emission: #307F83;
+  --decay-color-proton-emission: #af6834;
+  --decay-color-neutron-emission: #307f83;
 
-  --decay-color-beta-delayed-neutron: #467DAA;
-  --decay-color-beta-delayed-proton: #B66B51;
-  --decay-color-electron-capture-delayed-proton: #6E8C45;
+  --decay-color-beta-delayed-neutron: #467daa;
+  --decay-color-beta-delayed-proton: #b66b51;
+  --decay-color-electron-capture-delayed-proton: #6e8c45;
 
-  --decay-color-isomeric-transition: #7756A0;
-  --decay-color-spontaneous-fission: #A45E85;
-  --decay-color-cluster-decay: #795C42;
+  --decay-color-isomeric-transition: #7756a0;
+  --decay-color-spontaneous-fission: #a45e85;
+  --decay-color-cluster-decay: #795c42;
 
   --decay-color-unknown: #555555;
 
@@ -308,7 +307,6 @@ main {
     0 1px #181818;
 }
 
-
 /* Nuclide tiles with isomers */
 
 .nuclide-tile--has-isomers {
@@ -460,7 +458,6 @@ main {
   font-size: 11px;
 }
 
-
 /* Chart zoom */
 
 #nuclide-chart {
@@ -589,8 +586,7 @@ main {
 #decay-legend-items {
   display: grid;
 
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 
   gap: 10px 16px;
 
@@ -631,8 +627,7 @@ main {
 
 /* Basic nuclide swatch */
 
-.decay-legend-item[data-legend-key="basic"]
-  .decay-legend-swatch {
+.decay-legend-item[data-legend-key="basic"] .decay-legend-swatch {
   border-color: var(--color-border);
 }
 
@@ -690,23 +685,19 @@ footer {
 }
 
 #nuclide-chart[data-detail-level="mass"]
-  .nuclide-tile > :not(.nuclide-mass-number) {
+  .nuclide-tile
+  > :not(.nuclide-mass-number) {
   display: none;
 }
 
-#nuclide-chart[data-detail-level="mass"]
-  .nuclide-mass-number {
+#nuclide-chart[data-detail-level="mass"] .nuclide-mass-number {
   grid-column: 1;
   grid-row: 1;
 
   align-self: center;
   justify-self: center;
 
-  font-size: clamp(
-    8px,
-    calc(16px * var(--chart-zoom)),
-    12px
-  );
+  font-size: clamp(8px, calc(16px * var(--chart-zoom)), 12px);
 
   line-height: 1;
 
@@ -716,24 +707,20 @@ footer {
 
 /* Overview detail level */
 
-#nuclide-chart[data-detail-level="overview"]
-  .nuclide-tile {
+#nuclide-chart[data-detail-level="overview"] .nuclide-tile {
   display: block;
 
   padding: 0;
   border-width: 0;
 }
 
-#nuclide-chart[data-detail-level="overview"]
-  .nuclide-tile > * {
+#nuclide-chart[data-detail-level="overview"] .nuclide-tile > * {
   display: none;
 }
 
-#nuclide-chart[data-detail-level="overview"]
-  .chart-axis-label {
+#nuclide-chart[data-detail-level="overview"] .chart-axis-label {
   font-size: 0;
 }
-
 
 /* Chart toolbar */
 
@@ -829,7 +816,6 @@ footer {
   user-select: none;
 }
 
-
 /* Element row labels */
 
 .chart-element-row-label {
@@ -838,10 +824,7 @@ footer {
   align-self: center;
   justify-self: stretch;
 
-  font-size: min(
-    12px,
-    calc(52px * var(--chart-zoom))
-  );
+  font-size: min(12px, calc(52px * var(--chart-zoom)));
 
   line-height: 1;
   font-weight: bold;
@@ -878,10 +861,7 @@ footer {
   .chart-axis-z[data-row-symbol]::after {
   content: attr(data-row-symbol);
 
-  font-size: min(
-    12px,
-    calc(30px * var(--chart-zoom))
-  );
+  font-size: min(12px, calc(30px * var(--chart-zoom)));
 
   line-height: 1;
   font-weight: bold;
@@ -891,32 +871,24 @@ footer {
 
 /* Show element labels at reduced detail levels */
 
-#nuclide-chart[data-detail-level="mass"]
-  .chart-element-row-label,
-#nuclide-chart[data-detail-level="overview"]
-  .chart-element-row-label {
+#nuclide-chart[data-detail-level="mass"] .chart-element-row-label,
+#nuclide-chart[data-detail-level="overview"] .chart-element-row-label {
   display: block;
 }
 
 /* Element labels for rows close to the Z axis */
 
-#nuclide-chart[data-detail-level="mass"]
-  .chart-axis-z[data-row-symbol],
-#nuclide-chart[data-detail-level="overview"]
-  .chart-axis-z[data-row-symbol] {
+#nuclide-chart[data-detail-level="mass"] .chart-axis-z[data-row-symbol],
+#nuclide-chart[data-detail-level="overview"] .chart-axis-z[data-row-symbol] {
   font-size: 0;
 }
 
-#nuclide-chart[data-detail-level="mass"]
-  .chart-axis-z[data-row-symbol]::after,
+#nuclide-chart[data-detail-level="mass"] .chart-axis-z[data-row-symbol]::after,
 #nuclide-chart[data-detail-level="overview"]
   .chart-axis-z[data-row-symbol]::after {
   content: attr(data-row-symbol);
 
-  font-size: min(
-    12px,
-    calc(30px * var(--chart-zoom))
-  );
+  font-size: min(12px, calc(30px * var(--chart-zoom)));
 
   line-height: 1;
   font-weight: bold;
@@ -949,7 +921,6 @@ footer {
   cursor: grabbing;
   outline: none;
 }
-
 
 /* Nuclide search */
 
@@ -1053,7 +1024,6 @@ footer {
   margin-top: 6px;
 }
 
-
 /* Individual nuclide search results */
 
 .nuclide-search-result {
@@ -1141,7 +1111,6 @@ footer {
   display: none;
 }
 
-
 /* Nuclide selection */
 
 .nuclide-tile--selected {
@@ -1155,18 +1124,15 @@ footer {
 
 /* Selection at reduced zoom levels */
 
-#nuclide-chart[data-detail-level="mass"]
-  .nuclide-tile--selected {
+#nuclide-chart[data-detail-level="mass"] .nuclide-tile--selected {
   outline-width: 1px;
   outline-offset: -1px;
 }
 
-#nuclide-chart[data-detail-level="overview"]
-  .nuclide-tile--selected {
+#nuclide-chart[data-detail-level="overview"] .nuclide-tile--selected {
   outline-width: 1px;
   outline-offset: 0;
 }
-
 
 /* Nuclear isomer selection */
 
@@ -1191,32 +1157,27 @@ footer {
 
 /* Isomer selection during chart panning */
 
-#chart-viewport.is-panning
-  .nuclide-isomer--selected {
+#chart-viewport.is-panning .nuclide-isomer--selected {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
 }
 
 /* Preserve isomer selection at reduced zoom levels */
 
-#nuclide-chart[data-detail-level="mass"]
-  .nuclide-tile--isomer-selected,
-#nuclide-chart[data-detail-level="overview"]
-  .nuclide-tile--isomer-selected {
+#nuclide-chart[data-detail-level="mass"] .nuclide-tile--isomer-selected,
+#nuclide-chart[data-detail-level="overview"] .nuclide-tile--isomer-selected {
   outline: 1px solid var(--color-accent);
   outline-offset: 0;
 }
 
-
 /* Nuclide details panel */
 
 #nuclide-details-content {
-  max-height: 780px;
+  max-height: none;
 
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: visible;
 
-  scrollbar-color: #606060 var(--color-background);
+  min-width: 0;
 }
 
 /* Details header */
@@ -1246,59 +1207,6 @@ footer {
   color: var(--color-text-secondary);
 }
 
-/* Nuclear notation */
-
-.nuclide-details-notation {
-  display: grid;
-
-  grid-template-columns: auto auto;
-  grid-template-rows: 1fr 1fr;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 0 3px;
-
-  min-width: 82px;
-  min-height: 82px;
-
-  padding: 8px;
-
-  background-color: var(--color-background);
-  border: 1px solid var(--color-border);
-}
-
-.nuclide-details-notation sup {
-  grid-column: 1;
-  grid-row: 1;
-
-  align-self: end;
-
-  font-size: 13px;
-  font-weight: bold;
-  text-align: right;
-}
-
-.nuclide-details-notation sub {
-  grid-column: 1;
-  grid-row: 2;
-
-  align-self: start;
-
-  font-size: 13px;
-  text-align: right;
-}
-
-.nuclide-details-notation span {
-  grid-column: 2;
-  grid-row: 1 / -1;
-
-  font-size: 32px;
-  font-weight: bold;
-
-  color: var(--color-accent);
-}
-
 /* Expandable details sections */
 
 .nuclide-details-section {
@@ -1323,8 +1231,7 @@ footer {
   background-color: #383838;
 }
 
-.nuclide-details-section
-  .nuclide-details-section {
+.nuclide-details-section .nuclide-details-section {
   margin: 6px;
 }
 
@@ -1379,8 +1286,7 @@ footer {
   overflow-y: auto;
 }
 
-.nuclide-energy-level-list
-  .nuclide-property-table {
+.nuclide-energy-level-list .nuclide-property-table {
   border-bottom: 2px solid var(--color-border);
 }
 
@@ -1394,4 +1300,227 @@ footer {
   line-height: 1.5;
 
   color: var(--color-text-secondary);
+}
+
+/* Nuclide details scrollbar spacing */
+
+.nuclide-energy-level-list {
+  scrollbar-gutter: stable;
+  padding-right: 12px;
+}
+
+/* Nuclide details decay colors */
+
+.nuclide-details-notation--basic {
+  background-color: var(--color-surface);
+}
+
+.nuclide-details-notation[data-decay-color-status="stable"] {
+  background-color: var(--decay-color-stable);
+}
+
+.nuclide-details-notation[data-decay-color-status="unavailable"] {
+  background-color: var(--decay-color-unavailable);
+}
+
+/* Incomplete and reported decay data */
+
+.nuclide-details-notation[data-decay-color-status="reported-single"],
+.nuclide-details-notation[data-decay-color-status="reported-proportional"],
+.nuclide-details-notation[data-decay-color-status="partial-proportional"] {
+  border-style: dashed;
+}
+
+/* Nuclear notation readability */
+
+.nuclide-details-notation[data-decay-color-status] sup,
+.nuclide-details-notation[data-decay-color-status] sub,
+.nuclide-details-notation[data-decay-color-status] span {
+  color: #ffffff;
+
+  text-shadow:
+    -1px 0 #181818,
+    1px 0 #181818,
+    0 -1px #181818,
+    0 1px #181818;
+}
+
+/* Nuclear state legend */
+
+#nuclear-state-legend {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+  gap: 8px 16px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+#nuclear-state-legend li {
+  display: flex;
+
+  align-items: center;
+  gap: 8px;
+
+  font-size: 13px;
+}
+
+.state-legend-symbol {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 20px;
+
+  flex-shrink: 0;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  color: var(--color-text);
+  background-color: var(--color-axis);
+
+  border: 1px solid var(--color-border);
+}
+
+.legend-note {
+  margin: 12px 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: var(--color-text-secondary);
+}
+
+/* Application footer */
+
+#app-footer {
+  padding: 24px 32px;
+
+  text-align: left;
+
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 32px;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+}
+
+/* Footer sections */
+
+.footer-section {
+  min-width: 0;
+}
+
+.footer-section h3 {
+  margin: 0 0 16px;
+
+  font-size: 15px;
+
+  color: var(--color-text);
+}
+
+.footer-section p {
+  margin: 8px 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Footer links */
+
+#app-footer a {
+  display: block;
+
+  margin: 8px 0;
+
+  font-size: 12px;
+
+  color: var(--color-text);
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#app-footer a:hover {
+  text-decoration: underline;
+  color: var(--color-accent);
+}
+
+#app-footer a:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Data sources */
+
+#footer-data-sources {
+  margin: 0 0 16px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.footer-source {
+  margin-bottom: 12px;
+}
+
+.footer-source span {
+  display: block;
+
+  margin: 4px 0;
+
+  font-size: 11px;
+
+  color: var(--color-text-secondary);
+}
+
+/* Application copyright */
+
+.footer-bottom {
+  max-width: 1200px;
+
+  margin: 24px auto 0;
+  padding-top: 16px;
+
+  text-align: center;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-bottom p {
+  margin: 6px 0;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Responsive footer */
+
+@media (max-width: 768px) {
+  #app-footer {
+    padding: 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }

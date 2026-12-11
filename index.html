@@ -135,6 +135,43 @@
         <h3>Decay Mode Legend</h3>
 
         <ul id="decay-legend-items"></ul>
+
+<p class="legend-note">
+  The legend includes all supported decay color categories,
+  including those not currently displayed on the chart.
+</p>
+
+<h3>Nuclear State Symbols</h3>
+
+<ul id="nuclear-state-legend">
+
+  <li>
+    <span class="state-legend-symbol">m</span>
+    <span>Isomeric state</span>
+  </li>
+
+  <li>
+    <span class="state-legend-symbol">m1</span>
+    <span>First indexed isomeric state</span>
+  </li>
+
+  <li>
+    <span class="state-legend-symbol">m2</span>
+    <span>Second indexed isomeric state</span>
+  </li>
+
+  <li>
+    <span class="state-legend-symbol">m3…</span>
+    <span>Additional indexed isomeric states</span>
+  </li>
+
+</ul>
+
+<p class="legend-note">
+  Isomer colors represent their respective decay properties.
+  The numbering follows the internal nuclear state index.
+</p>
+
       </section>
 
     </section>
@@ -153,9 +190,67 @@
 
     </main>
 
-    <footer>
+    
+<footer id="app-footer">
+
+  <div class="footer-grid">
+
+    <section class="footer-section">
+      <h3>Nuclidex</h3>
+
+      <p>
+        Interactive chart of nuclides and nuclear physics tools.
+      </p>
+
+      <p>Created by Michał Dajek</p>
+
       <p id="app-version"></p>
-    </footer>
+
+      <a
+        href="https://github.com/mdajek/Nuclidex"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub repository
+      </a>
+
+      <a
+        href="https://github.com/mdajek/Nuclidex/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Report an issue
+      </a>
+    </section>
+
+    <section class="footer-section">
+      <h3>Nuclear Data Sources</h3>
+
+      <ul id="footer-data-sources"></ul>
+
+      <p id="footer-dataset-generated"></p>
+      <p id="footer-index-generated"></p>
+      <p id="footer-dataset-schema"></p>
+    </section>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Michał Dajek — Nuclidex</p>
+
+    <p>
+      For educational and scientific purposes.
+      Nuclear data may be incomplete or subject to revision.
+    </p>
+
+    <p>
+      Nuclidex is an independent project and is not affiliated
+      with the nuclear data providers listed above.
+    </p>
+  </div>
+
+</footer>
+
 
     <script type="module" src="./dist/app.js"></script>
   </body>

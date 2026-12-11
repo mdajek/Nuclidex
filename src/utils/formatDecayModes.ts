@@ -18,7 +18,7 @@ const decayModeSymbols: Record<DecayMode, string> = {
     "double-beta-plus": "2β⁺",
     "double-electron-capture": "2EC",
     "double-beta-plus-family": "2β⁺ family",
-    "electron-capture-beta-plus": "ECβ⁺",
+    "electron-capture-beta-plus": "EC+β⁺",
     "electron-capture-beta-plus-combined": "EC/β⁺",
     "proton-emission": "p",
     "neutron-emission": "n",

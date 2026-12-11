@@ -1,10 +1,10 @@
-
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
 import type { NuclideSelection } from "../types/nuclideSelection.js";
 
 import { formatMeasurement } from "../utils/formatMeasurement.js";
 import { formatHalfLife } from "../utils/formatHalfLife.js";
 import { formatDecayModes } from "../utils/formatDecayModes.js";
+import { applyDecayColor } from "../utils/applyDecayColor.js";
 
 // Create a details section
 
@@ -30,9 +30,7 @@ function createSection(
 
 // Create a property table
 
-function createPropertyTable(
-  parent: HTMLElement,
-): HTMLDListElement {
+function createPropertyTable(parent: HTMLElement): HTMLDListElement {
   const table = document.createElement("dl");
 
   table.className = "nuclide-property-table";
@@ -60,10 +58,7 @@ function addProperty(
 
 // Add an informational message
 
-function addMessage(
-  parent: HTMLElement,
-  message: string,
-): void {
+function addMessage(parent: HTMLElement, message: string): void {
   const paragraph = document.createElement("p");
 
   paragraph.className = "nuclide-details-message";
@@ -77,16 +72,12 @@ function addMessage(
 export function initializeNuclideDetails(
   repository: NuclearDataRepository,
 ): void {
-  const chart =
-    document.getElementById("nuclide-chart");
+  const chart = document.getElementById("nuclide-chart");
 
-  const content =
-    document.getElementById("nuclide-details-content");
+  const content = document.getElementById("nuclide-details-content");
 
   if (!chart || !content) {
-    throw new Error(
-      "Nuclide details elements not found.",
-    );
+    throw new Error("Nuclide details elements not found.");
   }
 
   // Clear the details panel
@@ -94,17 +85,12 @@ export function initializeNuclideDetails(
   function clearDetails(): void {
     content!.replaceChildren();
 
-    addMessage(
-      content!,
-      "Select a nuclide on the chart or use the search.",
-    );
+    addMessage(content!, "Select a nuclide on the chart or use the search.");
   }
 
   // Render the selected nuclear state
 
-  function renderDetails(
-    selection: NuclideSelection,
-  ): void {
+  function renderDetails(selection: NuclideSelection): void {
     const panel = content!;
 
     panel.replaceChildren();
@@ -122,13 +108,11 @@ export function initializeNuclideDetails(
     const suffix =
       selection.stateIndex === 0
         ? ""
-        : isomers.length === 1 &&
-            selection.stateIndex === 1
+        : isomers.length === 1 && selection.stateIndex === 1
           ? "m"
           : `m${selection.stateIndex}`;
 
-    const designation =
-      `${selection.symbol}-${selection.massNumber}${suffix}`;
+    const designation = `${selection.symbol}-${selection.massNumber}${suffix}`;
 
     // Nuclide header
 
@@ -144,15 +128,21 @@ export function initializeNuclideDetails(
     const atomic = document.createElement("sub");
     const symbol = document.createElement("span");
 
-    mass.textContent =
-      `${selection.massNumber}${suffix}`;
+    mass.textContent = `${selection.massNumber}${suffix}`;
 
-    atomic.textContent =
-      String(selection.atomicNumber);
+    atomic.textContent = String(selection.atomicNumber);
 
     symbol.textContent = selection.symbol;
 
     notation.append(mass, atomic, symbol);
+
+    // Apply the selected nuclear state color
+
+    if (state !== undefined) {
+      applyDecayColor(notation, state);
+    } else {
+      notation.classList.add("nuclide-details-notation--basic");
+    }
 
     const description = document.createElement("div");
 
@@ -160,65 +150,32 @@ export function initializeNuclideDetails(
 
     heading.textContent = designation;
 
-    const stateDescription =
-      document.createElement("p");
+    const stateDescription = document.createElement("p");
 
     stateDescription.textContent =
-      selection.stateIndex === 0
-        ? "Ground state"
-        : "Isomeric state";
+      selection.stateIndex === 0 ? "Ground state" : "Isomeric state";
 
-    description.append(
-      heading,
-      stateDescription,
-    );
+    description.append(heading, stateDescription);
 
-    header.append(
-      notation,
-      description,
-    );
+    header.append(notation, description);
 
     panel.appendChild(header);
 
     // Identification
 
-    const identification = createSection(
-      panel,
-      "Identification",
-    );
+    const identification = createSection(panel, "Identification");
 
-    const identityTable =
-      createPropertyTable(identification);
+    const identityTable = createPropertyTable(identification);
 
-    addProperty(
-      identityTable,
-      "Symbol",
-      selection.symbol,
-    );
+    addProperty(identityTable, "Symbol", selection.symbol);
 
-    addProperty(
-      identityTable,
-      "Atomic number (Z)",
-      selection.atomicNumber,
-    );
+    addProperty(identityTable, "Atomic number (Z)", selection.atomicNumber);
 
-    addProperty(
-      identityTable,
-      "Neutron number (N)",
-      selection.neutronNumber,
-    );
+    addProperty(identityTable, "Neutron number (N)", selection.neutronNumber);
 
-    addProperty(
-      identityTable,
-      "Mass number (A)",
-      selection.massNumber,
-    );
+    addProperty(identityTable, "Mass number (A)", selection.massNumber);
 
-    addProperty(
-      identityTable,
-      "Nuclear state index",
-      selection.stateIndex,
-    );
+    addProperty(identityTable, "Nuclear state index", selection.stateIndex);
 
     // Handle unavailable detailed data
 
@@ -233,25 +190,13 @@ export function initializeNuclideDetails(
 
     // Nuclear structure and stability
 
-    const structure = createSection(
-      panel,
-      "Nuclear structure",
-    );
+    const structure = createSection(panel, "Nuclear structure");
 
-    const structureTable =
-      createPropertyTable(structure);
+    const structureTable = createPropertyTable(structure);
 
-    addProperty(
-      structureTable,
-      "Stability",
-      state.stability,
-    );
+    addProperty(structureTable, "Stability", state.stability);
 
-    addProperty(
-      structureTable,
-      "Half-life",
-      formatHalfLife(state),
-    );
+    addProperty(structureTable, "Half-life", formatHalfLife(state));
 
     addProperty(
       structureTable,
@@ -271,84 +216,42 @@ export function initializeNuclideDetails(
       formatMeasurement(state.relativeEnergyKeV, "keV"),
     );
 
-    addProperty(
-      structureTable,
-      "Energy shift",
-      state.energyShift,
-    );
+    addProperty(structureTable, "Energy shift", state.energyShift);
 
-    addProperty(
-      structureTable,
-      "Spin and parity",
-      state.spinParity,
-    );
+    addProperty(structureTable, "Spin and parity", state.spinParity);
 
-    addProperty(
-      structureTable,
-      "Isospin",
-      state.isospin,
-    );
+    addProperty(structureTable, "Isospin", state.isospin);
 
     // Decay properties
 
-    const decaySection = createSection(
-      panel,
-      "Decay properties",
-    );
+    const decaySection = createSection(panel, "Decay properties");
 
-    const decayTable =
-      createPropertyTable(decaySection);
+    const decayTable = createPropertyTable(decaySection);
 
-    addProperty(
-      decayTable,
-      "Decay modes",
-      formatDecayModes(state),
-    );
+    addProperty(decayTable, "Decay modes", formatDecayModes(state));
 
-    addProperty(
-      decayTable,
-      "Data coverage",
-      state.decayCoverage,
-    );
+    addProperty(decayTable, "Data coverage", state.decayCoverage);
 
     for (const decay of state.decays ?? []) {
-      const decayDetails = createSection(
-        decaySection,
-        decay.mode,
-        false,
-      );
+      const decayDetails = createSection(decaySection, decay.mode, false);
 
-      const table =
-        createPropertyTable(decayDetails);
+      const table = createPropertyTable(decayDetails);
 
-      addProperty(
-        table,
-        "Source mode",
-        decay.sourceMode,
-      );
+      addProperty(table, "Source mode", decay.sourceMode);
 
       addProperty(
         table,
         "Reported branching ratio",
-        formatMeasurement(
-          decay.branchingRatio,
-          "%",
-          100,
-        ),
+        formatMeasurement(decay.branchingRatio, "%", 100),
       );
 
-      addProperty(
-        table,
-        "Q-value",
-        formatMeasurement(decay.qValueKeV, "keV"),
-      );
+      addProperty(table, "Q-value", formatMeasurement(decay.qValueKeV, "keV"));
 
       if (decay.daughter) {
-        const daughter =
-          repository.getBasicNuclide(
-            decay.daughter.atomicNumber,
-            decay.daughter.massNumber,
-          );
+        const daughter = repository.getBasicNuclide(
+          decay.daughter.atomicNumber,
+          decay.daughter.massNumber,
+        );
 
         addProperty(
           table,
@@ -358,24 +261,15 @@ export function initializeNuclideDetails(
             : `Z=${decay.daughter.atomicNumber}, A=${decay.daughter.massNumber}`,
         );
 
-        addProperty(
-          table,
-          "Daughter state index",
-          decay.daughter.stateIndex,
-        );
+        addProperty(table, "Daughter state index", decay.daughter.stateIndex);
       }
     }
 
     // Mass and binding energy
 
-    const massSection = createSection(
-      panel,
-      "Mass and binding energy",
-      false,
-    );
+    const massSection = createSection(panel, "Mass and binding energy", false);
 
-    const massTable =
-      createPropertyTable(massSection);
+    const massTable = createPropertyTable(massSection);
 
     addProperty(
       massTable,
@@ -392,28 +286,19 @@ export function initializeNuclideDetails(
     addProperty(
       massTable,
       "Binding energy per nucleon",
-      formatMeasurement(
-        state.bindingEnergyPerNucleonKeV,
-        "keV",
-      ),
+      formatMeasurement(state.bindingEnergyPerNucleonKeV, "keV"),
     );
 
     addProperty(
       massTable,
       "Neutron separation energy",
-      formatMeasurement(
-        state.neutronSeparationEnergyKeV,
-        "keV",
-      ),
+      formatMeasurement(state.neutronSeparationEnergyKeV, "keV"),
     );
 
     addProperty(
       massTable,
       "Proton separation energy",
-      formatMeasurement(
-        state.protonSeparationEnergyKeV,
-        "keV",
-      ),
+      formatMeasurement(state.protonSeparationEnergyKeV, "keV"),
     );
 
     // Nuclear radius and moments
@@ -424,8 +309,7 @@ export function initializeNuclideDetails(
       false,
     );
 
-    const momentsTable =
-      createPropertyTable(momentsSection);
+    const momentsTable = createPropertyTable(momentsSection);
 
     addProperty(
       momentsTable,
@@ -436,19 +320,13 @@ export function initializeNuclideDetails(
     addProperty(
       momentsTable,
       "Magnetic dipole moment",
-      formatMeasurement(
-        state.magneticDipoleMomentMuN,
-        "µN",
-      ),
+      formatMeasurement(state.magneticDipoleMomentMuN, "µN"),
     );
 
     addProperty(
       momentsTable,
       "Electric quadrupole moment",
-      formatMeasurement(
-        state.electricQuadrupoleMomentBarn,
-        "b",
-      ),
+      formatMeasurement(state.electricQuadrupoleMomentBarn, "b"),
     );
 
     // Isotopic abundance and discovery
@@ -459,8 +337,7 @@ export function initializeNuclideDetails(
       false,
     );
 
-    const abundanceTable =
-      createPropertyTable(abundanceSection);
+    const abundanceTable = createPropertyTable(abundanceSection);
 
     addProperty(
       abundanceTable,
@@ -468,57 +345,36 @@ export function initializeNuclideDetails(
       formatMeasurement(state.naturalAbundance),
     );
 
-    addProperty(
-      abundanceTable,
-      "Discovery year",
-      state.discoveryYear,
-    );
+    addProperty(abundanceTable, "Discovery year", state.discoveryYear);
 
     // Q-values
 
-    const qSection = createSection(
-      panel,
-      "Q-values",
-      false,
-    );
+    const qSection = createSection(panel, "Q-values", false);
 
-    const qTable =
-      createPropertyTable(qSection);
+    const qTable = createPropertyTable(qSection);
 
     addProperty(
       qTable,
       "Beta-minus decay",
-      formatMeasurement(
-        state.qValues?.betaMinusKeV,
-        "keV",
-      ),
+      formatMeasurement(state.qValues?.betaMinusKeV, "keV"),
     );
 
     addProperty(
       qTable,
       "Beta-delayed neutron emission",
-      formatMeasurement(
-        state.qValues?.betaDelayedNeutronKeV,
-        "keV",
-      ),
+      formatMeasurement(state.qValues?.betaDelayedNeutronKeV, "keV"),
     );
 
     addProperty(
       qTable,
       "Alpha decay",
-      formatMeasurement(
-        state.qValues?.alphaKeV,
-        "keV",
-      ),
+      formatMeasurement(state.qValues?.alphaKeV, "keV"),
     );
 
     addProperty(
       qTable,
       "Electron capture",
-      formatMeasurement(
-        state.qValues?.electronCaptureKeV,
-        "keV",
-      ),
+      formatMeasurement(state.qValues?.electronCaptureKeV, "keV"),
     );
 
     // Energy levels
@@ -535,41 +391,24 @@ export function initializeNuclideDetails(
     );
 
     if (levels.length === 0) {
-      addMessage(
-        levelsSection,
-        "Energy level data is unavailable.",
-      );
+      addMessage(levelsSection, "Energy level data is unavailable.");
     } else {
-      const levelList =
-        document.createElement("div");
+      const levelList = document.createElement("div");
 
-      levelList.className =
-        "nuclide-energy-level-list";
+      levelList.className = "nuclide-energy-level-list";
 
       for (const level of levels) {
-        const table =
-          createPropertyTable(levelList);
+        const table = createPropertyTable(levelList);
 
-        addProperty(
-          table,
-          "Level index",
-          level.levelIndex,
-        );
+        addProperty(table, "Level index", level.levelIndex);
 
         addProperty(
           table,
           "Excitation energy",
-          formatMeasurement(
-            level.excitationEnergyKeV,
-            "keV",
-          ),
+          formatMeasurement(level.excitationEnergyKeV, "keV"),
         );
 
-        addProperty(
-          table,
-          "Spin and parity",
-          level.spinParity,
-        );
+        addProperty(table, "Spin and parity", level.spinParity);
       }
 
       levelsSection.appendChild(levelList);
@@ -577,52 +416,24 @@ export function initializeNuclideDetails(
 
     // Data sources
 
-    const sourcesSection = createSection(
-      panel,
-      "Data sources",
-      false,
-    );
+    const sourcesSection = createSection(panel, "Data sources", false);
 
     for (const source of state.sources ?? []) {
-      const table =
-        createPropertyTable(sourcesSection);
+      const table = createPropertyTable(sourcesSection);
 
-      addProperty(
-        table,
-        "Source",
-        source.sourceId,
-      );
+      addProperty(table, "Source", source.sourceId);
 
-      addProperty(
-        table,
-        "Field group",
-        source.fieldGroup,
-      );
+      addProperty(table, "Field group", source.fieldGroup);
 
-      addProperty(
-        table,
-        "Record ID",
-        source.recordId,
-      );
+      addProperty(table, "Record ID", source.recordId);
 
-      addProperty(
-        table,
-        "Version",
-        source.version,
-      );
+      addProperty(table, "Version", source.version);
 
-      addProperty(
-        table,
-        "Extraction date",
-        source.extractionDate,
-      );
+      addProperty(table, "Extraction date", source.extractionDate);
     }
 
     if (!state.sources?.length) {
-      addMessage(
-        sourcesSection,
-        "No record-level sources available.",
-      );
+      addMessage(sourcesSection, "No record-level sources available.");
     }
 
     // Original decay reports
@@ -635,39 +446,24 @@ export function initializeNuclideDetails(
       );
 
       for (const report of state.decayReports) {
-        const table =
-          createPropertyTable(reportsSection);
+        const table = createPropertyTable(reportsSection);
 
-        addProperty(
-          table,
-          "Source",
-          report.sourceId,
-        );
+        addProperty(table, "Source", report.sourceId);
 
-        addProperty(
-          table,
-          "Original report",
-          report.raw,
-        );
+        addProperty(table, "Original report", report.raw);
       }
     }
   }
 
   // Listen for nuclear state selection
 
-  chart.addEventListener(
-    "nuclide-selected",
-    event => {
-      renderDetails(event.detail);
-    },
-  );
+  chart.addEventListener("nuclide-selected", (event) => {
+    renderDetails(event.detail);
+  });
 
   // Listen for selection clearing
 
-  chart.addEventListener(
-    "nuclide-selection-cleared",
-    clearDetails,
-  );
+  chart.addEventListener("nuclide-selection-cleared", clearDetails);
 
   clearDetails();
 }
