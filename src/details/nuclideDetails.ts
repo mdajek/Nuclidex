@@ -1,3 +1,4 @@
+import { createDecayEquation } from "../visualization/createDecayEquation.js";
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
 import type { NuclideSelection } from "../types/nuclideSelection.js";
 
@@ -234,6 +235,14 @@ export function initializeNuclideDetails(
 
     for (const decay of state.decays ?? []) {
       const decayDetails = createSection(decaySection, decay.mode, false);
+
+      decayDetails.appendChild(
+        createDecayEquation(
+          state,
+          decay,
+          repository
+        )
+      );
 
       const table = createPropertyTable(decayDetails);
 
