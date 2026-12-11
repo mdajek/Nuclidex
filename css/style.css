@@ -308,6 +308,114 @@ main {
     0 1px #181818;
 }
 
+
+/* Nuclide tiles with isomers */
+
+.nuclide-tile--has-isomers {
+  grid-template-rows:
+    10px
+    minmax(0, 1fr)
+    9px
+    9px
+    12px;
+
+  padding: 2px;
+}
+
+.nuclide-tile--has-isomers .nuclide-mass-number {
+  font-size: 10px;
+  line-height: 10px;
+}
+
+.nuclide-tile--has-isomers .nuclide-atomic-number {
+  font-size: 9px;
+  line-height: 10px;
+}
+
+.nuclide-tile--has-isomers .nuclide-symbol {
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.nuclide-tile--has-isomers .nuclide-half-life {
+  font-size: 8px;
+  line-height: 9px;
+}
+
+.nuclide-tile--has-isomers .nuclide-decay-modes {
+  font-size: 9px;
+  line-height: 9px;
+}
+
+/* Isomer strip */
+
+.nuclide-isomer-strip {
+  grid-column: 1 / -1;
+  grid-row: 5;
+
+  display: flex;
+
+  gap: 1px;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Individual isomer state */
+
+.nuclide-isomer {
+  display: flex;
+
+  flex: 1 1 0;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 0;
+
+  background-color: var(--decay-color-unavailable);
+
+  border: 1px solid #a0a0a0;
+
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Isomer labels */
+
+.nuclide-isomer .nuclide-isomer-label {
+  font-size: 9px;
+  line-height: 10px;
+  font-weight: bold;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+
+  text-shadow:
+    -1px 0 #181818,
+    1px 0 #181818,
+    0 -1px #181818,
+    0 1px #181818;
+}
+
+/* Isomer color statuses */
+
+.nuclide-isomer[data-decay-color-status="stable"] {
+  background-color: var(--decay-color-stable);
+}
+
+.nuclide-isomer[data-decay-color-status="unavailable"] {
+  background-color: var(--decay-color-unavailable);
+}
+
+.nuclide-isomer[data-decay-color-status="reported-single"],
+.nuclide-isomer[data-decay-color-status="reported-proportional"],
+.nuclide-isomer[data-decay-color-status="partial-proportional"] {
+  border-style: dashed;
+}
+
 /* Chart axes */
 
 .chart-axis-label {

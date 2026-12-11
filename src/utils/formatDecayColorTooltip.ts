@@ -58,6 +58,45 @@ export function formatDecayColorTooltip(
     `A = ${nuclide.massNumber}, Z = ${nuclide.atomicNumber}`,
   );
 
+  
+  // Identify the nuclear state
+
+  if (nuclide.stateIndex === 0) {
+    lines.push("Nuclear state: Ground state");
+  } else {
+    lines.push(
+      `Nuclear state: Isomer (state index ${nuclide.stateIndex})`,
+    );
+
+    // Display excitation energy
+
+    const energy = nuclide.excitationEnergyKeV;
+
+    if (energy !== undefined) {
+      const qualifiers = {
+        approximate: "≈",
+        "greater-than": ">",
+        "less-than": "<",
+        "greater-than-or-equal": "≥",
+        "less-than-or-equal": "≤",
+      };
+
+      const qualifier = energy.qualifier
+        ? qualifiers[energy.qualifier]
+        : "";
+
+      const estimated = energy.estimated
+        ? " (estimated)"
+        : "";
+
+      lines.push(
+        `Excitation energy: ${qualifier}${energy.value} keV${estimated}`,
+      );
+    } else {
+      lines.push("Excitation energy: Unavailable");
+    }
+  }
+
   lines.push(`Half-life: ${formatHalfLife(nuclide)}`);
 
   lines.push("");

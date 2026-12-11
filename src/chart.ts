@@ -3,6 +3,7 @@ import type { NuclearDataRepository } from "./data/nuclearDataRepository.js";
 import type { BasicNuclide } from "./types/basicNuclide.js";
 
 import { applyDecayColor } from "./utils/applyDecayColor.js";
+import { createIsomerStrip } from "./utils/createIsomerStrip.js";
 import { formatDecayModes } from "./utils/formatDecayModes.js";
 import { formatHalfLife } from "./utils/formatHalfLife.js";
 
@@ -193,7 +194,28 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
       // Apply decay mode colors and tooltip
 
+            // Apply decay mode colors and tooltip
+
       applyDecayColor(tile, groundState);
+
+      // Retrieve nuclear isomers
+
+      const isomers = repository.getIsomers(
+        nuclide.atomicNumber,
+        nuclide.massNumber,
+      );
+
+      tile.dataset.isomerCount = String(isomers.length);
+
+      // Create the isomer strip
+
+      if (isomers.length > 0) {
+        tile.classList.add("nuclide-tile--has-isomers");
+
+        const isomerStrip = createIsomerStrip(isomers);
+
+        tile.appendChild(isomerStrip);
+      }
     } else {
       tile.classList.add("nuclide-tile--basic");
     }

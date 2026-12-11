@@ -82,11 +82,11 @@ export function renderDecayLegend(): void {
   const usedCategories = new Set<string>();
   const usedStatuses = new Set<string>();
 
-  const detailedTiles = chart.querySelectorAll<HTMLDivElement>(
-    ".nuclide-tile--detailed",
+    const nuclearStates = chart.querySelectorAll<HTMLDivElement>(
+    ".nuclide-tile--detailed, .nuclide-isomer",
   );
 
-  detailedTiles.forEach(tile => {
+  nuclearStates.forEach(tile => {
     const categories = tile.dataset.decayColorCategories ?? "";
 
     for (const category of categories.split(" ")) {
