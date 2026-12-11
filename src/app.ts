@@ -11,7 +11,7 @@ import { initializeNuclideDetails } from "./details/nuclideDetails.js";
 import { renderFooter } from "./utils/renderFooter.js";
 
 const appName = "Nuclidex";
-const appVersion = "0.1.0";
+const appVersion = "0.2.0";
 
 async function initializeApp(): Promise<void> {
   console.log(`${appName} v${appVersion}`);

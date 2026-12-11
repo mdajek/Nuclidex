@@ -341,8 +341,8 @@ export function initializeNuclideDetails(
 
     addProperty(
       abundanceTable,
-      "Natural abundance (stored value)",
-      formatMeasurement(state.naturalAbundance),
+      "Natural abundance",
+      formatMeasurement(state.naturalAbundance, "%", 100),
     );
 
     addProperty(abundanceTable, "Discovery year", state.discoveryYear);
@@ -393,25 +393,44 @@ export function initializeNuclideDetails(
     if (levels.length === 0) {
       addMessage(levelsSection, "Energy level data is unavailable.");
     } else {
-      const levelList = document.createElement("div");
+      let levelsRendered = false;
 
-      levelList.className = "nuclide-energy-level-list";
+      // Render energy levels only when requested
 
-      for (const level of levels) {
-        const table = createPropertyTable(levelList);
+      levelsSection.addEventListener("toggle", () => {
+        if (!levelsSection.open || levelsRendered) {
+          return;
+        }
 
-        addProperty(table, "Level index", level.levelIndex);
+        const levelList = document.createElement("div");
 
-        addProperty(
-          table,
-          "Excitation energy",
-          formatMeasurement(level.excitationEnergyKeV, "keV"),
-        );
+        levelList.className = "nuclide-energy-level-list";
 
-        addProperty(table, "Spin and parity", level.spinParity);
-      }
+        const fragment = document.createDocumentFragment();
 
-      levelsSection.appendChild(levelList);
+        for (const level of levels) {
+          const table = document.createElement("dl");
+
+          table.className = "nuclide-property-table";
+
+          addProperty(table, "Level index", level.levelIndex);
+
+          addProperty(
+            table,
+            "Excitation energy",
+            formatMeasurement(level.excitationEnergyKeV, "keV"),
+          );
+
+          addProperty(table, "Spin and parity", level.spinParity);
+
+          fragment.appendChild(table);
+        }
+
+        levelList.appendChild(fragment);
+        levelsSection.appendChild(levelList);
+
+        levelsRendered = true;
+      });
     }
 
     // Data sources

@@ -1,6 +1,6 @@
 {
   "name": "nuclidex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interactive chart of nuclides and nuclear physics tools.",
   "private": true,
   "type": "module",
@@ -19,7 +19,8 @@
     "analyze:xenon": "npm run build && node scripts/analyzeXenonData.mjs",
     "generate:xenon": "npm run build && node scripts/generateXenonDataset.mjs",
     "import:xenon": "npm run import:discover && npm run import:xenon:ground && npm run import:xenon:levels && npm run import:nubase && npm run generate:xenon",
-    "generate:index": "npm run build && node scripts/generateNuclideIndex.mjs"
+    "generate:index": "npm run build && node scripts/generateNuclideIndex.mjs",
+    "test:chart": "npm run build && node --test scripts/testChartFunctions.mjs"
   },
   "repository": {
     "type": "git",
