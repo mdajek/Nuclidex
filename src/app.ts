@@ -1,8 +1,12 @@
+
 import { loadNuclearData } from "./data/dataLoader.js";
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
+
 import { renderNuclideChart } from "./chart.js";
 import { renderDecayLegend } from "./utils/renderDecayLegend.js";
+
 import { initializeChartPanning } from "./interaction/chartPanning.js";
+import { initializeChartZoom } from "./interaction/chartZoom.js";
 
 const appName = "Nuclidex";
 const appVersion = "0.1.0";
@@ -14,14 +18,17 @@ async function initializeApp(): Promise<void> {
 
   try {
     // Load nuclear data
+
     console.log("Loading nuclear data...");
 
     const { index, dataset } = await loadNuclearData();
 
     // Initialize the data repository
+
     const repository = new NuclearDataRepository(index, dataset);
 
     // Display dataset statistics
+
     console.table({
       basicNuclides: index.nuclides.length,
       detailedElements: dataset.elements.length,
@@ -31,24 +38,44 @@ async function initializeApp(): Promise<void> {
     });
 
     // Verify repository access
-    console.log("Xe-135 ground state:", repository.getGroundState(54, 135));
 
-    console.log("Xe-135 isomers:", repository.getIsomers(54, 135));
+    console.log(
+      "Xe-135 ground state:",
+      repository.getGroundState(54, 135),
+    );
 
-    console.log("Xe-135 energy levels:", repository.getEnergyLevels(54, 135));
+    console.log(
+      "Xe-135 isomers:",
+      repository.getIsomers(54, 135),
+    );
 
-    console.log("U-238 basic data:", repository.getBasicNuclide(92, 238));
+    console.log(
+      "Xe-135 energy levels:",
+      repository.getEnergyLevels(54, 135),
+    );
 
-    console.log("Xe-133n:", repository.getNuclide(54, 133, 2));
+    console.log(
+      "U-238 basic data:",
+      repository.getBasicNuclide(92, 238),
+    );
+
+    console.log(
+      "Xe-133n:",
+      repository.getNuclide(54, 133, 2),
+    );
 
     // Render the nuclide chart
+
     renderNuclideChart(repository);
 
     // Render the decay mode legend
+
     renderDecayLegend();
 
     // Initialize chart interactions
+
     initializeChartPanning();
+    initializeChartZoom();
 
     console.log("Application initialized successfully.");
   } catch (error) {
