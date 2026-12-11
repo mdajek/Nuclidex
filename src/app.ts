@@ -8,6 +8,7 @@ import { renderDecayLegend } from "./utils/renderDecayLegend.js";
 import { initializeChartPanning } from "./interaction/chartPanning.js";
 import { initializeChartZoom } from "./interaction/chartZoom.js";
 import { initializeChartInteraction } from "./interaction/chartInteraction.js";
+import { initializeChartSelection } from "./interaction/chartSelection.js";
 
 import { initializeNuclideSearch } from "./search/initializeNuclideSearch.js";
 
@@ -79,6 +80,7 @@ async function initializeApp(): Promise<void> {
 
     initializeChartPanning();
     initializeChartZoom();
+    initializeChartSelection();
     initializeChartInteraction(repository);
 
     // Initialize nuclide search
