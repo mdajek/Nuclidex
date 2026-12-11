@@ -84,6 +84,7 @@ function renderChartAxes(
     const label = createAxisLabel(z, 1, maxAtomicNumber - z + 1);
 
     label.classList.add("chart-axis-z");
+    label.dataset.axisAtomicNumber = String(z);
 
     fragment.appendChild(label);
   }
@@ -105,6 +106,69 @@ function renderChartAxes(
   corner.classList.add("chart-axis-corner");
 
   fragment.appendChild(corner);
+}
+
+
+// Generate element row labels
+
+function renderElementRowLabels(
+  fragment: DocumentFragment,
+  nuclides: readonly BasicNuclide[],
+  maxAtomicNumber: number,
+): void {
+  const firstNuclides = new Map<number, BasicNuclide>();
+
+  for (const nuclide of nuclides) {
+    const current = firstNuclides.get(nuclide.atomicNumber);
+
+    if (
+      current === undefined ||
+      nuclide.neutronNumber < current.neutronNumber
+    ) {
+      firstNuclides.set(nuclide.atomicNumber, nuclide);
+    }
+  }
+
+  for (const nuclide of firstNuclides.values()) {
+
+    // Use the axis when there is insufficient space
+
+    if (nuclide.neutronNumber < 5) {
+      const axisLabel = fragment.querySelector<HTMLDivElement>(
+        `.chart-axis-z[data-axis-atomic-number="${nuclide.atomicNumber}"]`,
+      );
+
+      if (axisLabel) {
+        axisLabel.dataset.rowSymbol = nuclide.symbol;
+      }
+
+      continue;
+    }
+
+    // Create the element row label
+
+    const label = document.createElement("div");
+
+    label.className = "chart-element-row-label";
+    label.textContent = nuclide.symbol;
+    label.dataset.rowSymbol = nuclide.symbol;
+
+    label.title =
+      `${nuclide.symbol} — Z = ${nuclide.atomicNumber}`;
+
+    // Position five grid cells before the first nuclide
+
+    label.style.gridColumnStart =
+      String(nuclide.neutronNumber + 2 - 5);
+
+    label.style.gridColumnEnd =
+      String(nuclide.neutronNumber + 2);
+
+    label.style.gridRowStart =
+      String(maxAtomicNumber - nuclide.atomicNumber + 1);
+
+    fragment.appendChild(label);
+  }
 }
 
 // Render the complete nuclide chart
@@ -150,6 +214,14 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
   renderChartAxes(fragment, maxAtomicNumber, maxNeutronNumber);
 
+    // Generate element row labels
+
+  renderElementRowLabels(
+    fragment,
+    nuclides,
+    maxAtomicNumber,
+  );
+  
   // Generate and position nuclide tiles
 
   for (const nuclide of nuclides) {

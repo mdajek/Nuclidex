@@ -828,3 +828,63 @@ footer {
 
   user-select: none;
 }
+
+
+/* Element row labels */
+
+.chart-element-row-label {
+  display: none;
+
+  align-self: center;
+  justify-self: stretch;
+
+  font-size: min(
+    12px,
+    calc(52px * var(--chart-zoom))
+  );
+
+  line-height: 1;
+  font-weight: bold;
+
+  color: var(--color-text-secondary);
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  user-select: none;
+}
+
+/* Show element labels at reduced detail levels */
+
+#nuclide-chart[data-detail-level="mass"]
+  .chart-element-row-label,
+#nuclide-chart[data-detail-level="overview"]
+  .chart-element-row-label {
+  display: block;
+}
+
+/* Element labels for rows close to the Z axis */
+
+#nuclide-chart[data-detail-level="mass"]
+  .chart-axis-z[data-row-symbol],
+#nuclide-chart[data-detail-level="overview"]
+  .chart-axis-z[data-row-symbol] {
+  font-size: 0;
+}
+
+#nuclide-chart[data-detail-level="mass"]
+  .chart-axis-z[data-row-symbol]::after,
+#nuclide-chart[data-detail-level="overview"]
+  .chart-axis-z[data-row-symbol]::after {
+  content: attr(data-row-symbol);
+
+  font-size: min(
+    12px,
+    calc(30px * var(--chart-zoom))
+  );
+
+  line-height: 1;
+  font-weight: bold;
+
+  color: var(--color-text-secondary);
+}
