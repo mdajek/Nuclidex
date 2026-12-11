@@ -1,3 +1,5 @@
+import { isUnconfirmedDecay } from "../utils/formatBranchingRatio.js";
+import { createDecayEquation } from "../visualization/createDecayEquation.js";
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
 import type { NuclideSelection } from "../types/nuclideSelection.js";
 
@@ -235,6 +237,14 @@ export function initializeNuclideDetails(
     for (const decay of state.decays ?? []) {
       const decayDetails = createSection(decaySection, decay.mode, false);
 
+      decayDetails.appendChild(
+        createDecayEquation(
+          state,
+          decay,
+          repository
+        )
+      );
+
       const table = createPropertyTable(decayDetails);
 
       addProperty(table, "Source mode", decay.sourceMode);
@@ -244,6 +254,19 @@ export function initializeNuclideDetails(
         "Reported branching ratio",
         formatMeasurement(decay.branchingRatio, "%", 100),
       );
+
+      if (isUnconfirmedDecay(state, decay)) {
+        addProperty(
+          table,
+          "Decay status",
+          "Unconfirmed"
+        );
+
+        addMessage(
+          decayDetails,
+          "The source reports a branching ratio of 0% and a lower half-life limit. This does not establish a measured decay probability."
+        );
+      }
 
       addProperty(table, "Q-value", formatMeasurement(decay.qValueKeV, "keV"));
 
@@ -262,6 +285,131 @@ export function initializeNuclideDetails(
         );
 
         addProperty(table, "Daughter state index", decay.daughter.stateIndex);
+      }
+    }
+
+    // Supplementary decay reports
+
+    let supplementarySection: HTMLDetailsElement | undefined;
+
+    for (const report of state.decayReports ?? []) {
+
+      for (const entry of report.entries) {
+
+        if (
+          entry.kind !== "decay" ||
+          entry.mode === undefined ||
+          entry.mode === "unknown"
+        ) {
+          continue;
+        }
+
+        if (
+          entry.status !== "reported" &&
+          entry.status !== "unknown-intensity" &&
+          entry.status !== "possible"
+        ) {
+          continue;
+        }
+
+        // Avoid duplicating primary decay channels
+
+        if (
+          state.decays?.some(
+            decay => decay.mode === entry.mode
+          )
+        ) {
+          continue;
+        }
+
+        if (supplementarySection === undefined) {
+
+          supplementarySection = createSection(
+            decaySection,
+            "Supplementary decay reports",
+            false
+          );
+        }
+
+        const reportedDecay = {
+          mode: entry.mode,
+          sourceMode: entry.sourceMode,
+
+          ...(entry.intensity !== undefined
+            ? { branchingRatio: entry.intensity }
+            : {})
+        };
+
+        const title =
+          entry.status === "possible"
+            ? `${entry.mode} (possible)`
+            : entry.mode;
+
+        const decayDetails = createSection(
+          supplementarySection,
+          title,
+          false
+        );
+
+        decayDetails.appendChild(
+          createDecayEquation(
+            state,
+            reportedDecay,
+            repository
+          )
+        );
+
+        const table = createPropertyTable(
+          decayDetails
+        );
+
+        addProperty(
+          table,
+          "Source",
+          report.sourceId
+        );
+
+        addProperty(
+          table,
+          "Record ID",
+          report.recordId
+        );
+
+        addProperty(
+          table,
+          "Source mode",
+          entry.sourceMode
+        );
+
+        addProperty(
+          table,
+          "Report status",
+          entry.status
+        );
+
+        addProperty(
+          table,
+          "Reported branching ratio",
+          formatMeasurement(
+            entry.intensity,
+            "%",
+            100
+          )
+        );
+
+        addProperty(
+          table,
+          "Original report",
+          entry.raw
+        );
+
+        if (entry.status === "possible") {
+
+          addMessage(
+            decayDetails,
+            "Possible decay channel. Experimental confirmation is not established by this report."
+          );
+        }
       }
     }
 
