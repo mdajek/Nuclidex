@@ -1,19 +1,10 @@
+import type { NuclearDataset, DataSource } from "../types/dataset.js";
 
-import type {
-  NuclearDataset,
-  DataSource,
-} from "../types/dataset.js";
-
-import type {
-  NuclideIndex,
-} from "../types/nuclideIndex.js";
+import type { NuclideIndex } from "../types/nuclideIndex.js";
 
 // Update footer text
 
-function setFooterText(
-  id: string,
-  value: string,
-): void {
+function setFooterText(id: string, value: string): void {
   const element = document.getElementById(id);
 
   if (element) {
@@ -23,9 +14,7 @@ function setFooterText(
 
 // Format dataset generation date
 
-function formatDate(
-  value: string | undefined,
-): string {
+function formatDate(value: string | undefined): string {
   if (!value) {
     return "Unavailable";
   }
@@ -46,19 +35,15 @@ export function renderFooter(
   dataset: NuclearDataset,
   index: NuclideIndex,
 ): void {
-
   // Display application version
 
-  setFooterText(
-    "app-version",
-    `Version ${appVersion}`,
-  );
+  setFooterText("app-version", `Version ${appVersion}`);
 
   // Display dataset metadata
 
   setFooterText(
     "footer-dataset-generated",
-    `Dataset generated (UTC): ${formatDate(dataset.generatedAt)}`,
+    `Detailed nuclear dataset generated (UTC): ${formatDate(dataset.generatedAt)}`,
   );
 
   setFooterText(
@@ -66,15 +51,9 @@ export function renderFooter(
     `Nuclide index generated (UTC): ${formatDate(index.generatedAt)}`,
   );
 
-  setFooterText(
-    "footer-dataset-schema",
-    `Dataset schema: ${dataset.schemaVersion}`,
-  );
-
   // Retrieve data source container
 
-  const container =
-    document.getElementById("footer-data-sources");
+  const container = document.getElementById("footer-data-sources");
 
   if (!container) {
     return;
@@ -86,12 +65,8 @@ export function renderFooter(
 
   const sources = new Map<string, DataSource>();
 
-  for (const source of [
-    ...index.sources,
-    ...dataset.sources,
-  ]) {
-    const key =
-      `${source.id}:${source.version ?? ""}:${source.url}`;
+  for (const source of [...index.sources, ...dataset.sources]) {
+    const key = `${source.id}:${source.version ?? ""}:${source.url}`;
 
     sources.set(key, source);
   }
@@ -118,8 +93,7 @@ export function renderFooter(
     if (source.version) {
       const version = document.createElement("span");
 
-      version.textContent =
-        `Version: ${source.version}`;
+      version.textContent = `Version: ${source.version}`;
 
       item.appendChild(version);
     }
@@ -127,11 +101,9 @@ export function renderFooter(
     // Display extraction date
 
     if (source.extractionDate) {
-      const extractionDate =
-        document.createElement("span");
+      const extractionDate = document.createElement("span");
 
-      extractionDate.textContent =
-        `Extracted: ${source.extractionDate}`;
+      extractionDate.textContent = `Extracted: ${source.extractionDate}`;
 
       item.appendChild(extractionDate);
     }

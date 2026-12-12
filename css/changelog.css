@@ -1,0 +1,299 @@
+
+/* Changelog footer button */
+
+#app-footer .footer-link {
+  display: block;
+
+  margin: 8px 0;
+  padding: 0;
+
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+
+  color: var(--color-text);
+  background: none;
+  border: none;
+
+  cursor: pointer;
+}
+
+#app-footer .footer-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+#app-footer .footer-link:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Changelog dialog */
+
+#changelog-dialog {
+  width: min(760px, 94vw);
+  max-height: 85vh;
+
+  padding: 0;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+
+  overflow: hidden;
+}
+
+#changelog-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#changelog-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* Dialog header */
+
+.changelog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  padding: 20px 24px;
+
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.changelog-header h2 {
+  margin: 0;
+
+  font-size: 22px;
+  color: var(--color-accent);
+}
+
+.changelog-subtitle {
+  margin: 6px 0 0;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* Close buttons */
+
+#changelog-close,
+#changelog-close-bottom {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+
+  cursor: pointer;
+}
+
+#changelog-close {
+  width: 30px;
+  height: 30px;
+
+  padding: 0;
+
+  font-size: 20px;
+}
+
+#changelog-close-bottom {
+  min-width: 90px;
+
+  padding: 8px 20px;
+
+  font-size: 13px;
+}
+
+#changelog-close:hover,
+#changelog-close-bottom:hover {
+  background-color: var(--color-border);
+  color: var(--color-accent);
+}
+
+#changelog-close:focus-visible,
+#changelog-close-bottom:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Scrollable version history */
+
+#changelog-content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 24px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #606060 var(--color-background);
+}
+
+/* Individual release */
+
+.changelog-release {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.changelog-release:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+
+  border-bottom: none;
+}
+
+/* Release header */
+
+.changelog-release-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.changelog-version {
+  margin: 0;
+
+  font-size: 26px;
+  font-weight: bold;
+
+  color: var(--color-accent);
+}
+
+.changelog-current-version {
+  padding: 4px 8px;
+
+  font-size: 11px;
+
+  color: #a3d4ad;
+  background-color: #25372a;
+
+  border: 1px solid #45664c;
+}
+
+.changelog-release-title {
+  margin: 8px 0 16px;
+
+  font-size: 16px;
+  font-weight: normal;
+
+  color: var(--color-text);
+}
+
+.changelog-release-date {
+  display: block;
+
+  margin-bottom: 16px;
+
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* Change categories */
+
+.changelog-change-group {
+  margin-top: 16px;
+}
+
+.changelog-category {
+  margin: 0 0 8px;
+
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.changelog-category--added {
+  color: #a3d4ad;
+}
+
+.changelog-category--changed {
+  color: #d6c48a;
+}
+
+.changelog-category--fixed {
+  color: #91b9df;
+}
+
+.changelog-category--deprecated {
+  color: #e0b17a;
+}
+
+.changelog-category--removed {
+  color: #df9292;
+}
+
+.changelog-category--security {
+  color: #c4a4df;
+}
+
+/* Change lists */
+
+.changelog-change-list {
+  margin: 0;
+  padding-left: 20px;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: var(--color-text);
+}
+
+.changelog-change-list li {
+  margin-bottom: 3px;
+}
+
+.changelog-change-list li::marker {
+  color: var(--color-text-secondary);
+}
+
+/* Dialog footer */
+
+.changelog-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  flex-shrink: 0;
+
+  padding: 12px 24px;
+
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  #changelog-dialog {
+    max-height: 90vh;
+  }
+
+  .changelog-header,
+  #changelog-content,
+  .changelog-footer {
+    padding: 16px;
+  }
+
+  .changelog-version {
+    font-size: 22px;
+  }
+
+  .changelog-release-title {
+    font-size: 14px;
+  }
+}

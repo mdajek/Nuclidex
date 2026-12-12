@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/decayChain.css" />
+    <link rel="stylesheet" href="./css/changelog.css" />
   </head>
   <body>
     <header id="app-header">
@@ -195,9 +196,18 @@
 
           <p>Interactive chart of nuclides and nuclear physics tools.</p>
 
-          <p>Created by MichaĹ‚ Dajek</p>
+          <p>Created by Michał Dajek</p>
 
           <p id="app-version"></p>
+
+          <button
+            id="changelog-open"
+            class="footer-link"
+            type="button"
+            aria-haspopup="dialog"
+          >
+            Changelog
+          </button>
 
           <a
             href="https://github.com/mdajek/Nuclidex"
@@ -223,12 +233,11 @@
 
           <p id="footer-dataset-generated"></p>
           <p id="footer-index-generated"></p>
-          <p id="footer-dataset-schema"></p>
         </section>
       </div>
 
       <div class="footer-bottom">
-        <p>Â© 2026 MichaĹ‚ Dajek â€” Nuclidex</p>
+        <p>© 2026 Michał Dajek” Nuclidex</p>
 
         <p>
           For educational and scientific purposes. Nuclear data may be
@@ -367,6 +376,29 @@
         No decay chain selected.
       </div>
     </section>
+
+    <!-- Application Changelog -->
+
+    <dialog id="changelog-dialog" aria-labelledby="changelog-title">
+      <div class="changelog-header">
+        <div>
+          <h2 id="changelog-title">Changelog</h2>
+
+          <p class="changelog-subtitle">Nuclidex — Version history</p>
+        </div>
+
+        <button id="changelog-close" type="button" aria-label="Close changelog">
+          &#215;
+        </button>
+      </div>
+
+      <div id="changelog-content"></div>
+
+      <div class="changelog-footer">
+        <button id="changelog-close-bottom" type="button">Close</button>
+      </div>
+    </dialog>
+
     <script type="module" src="./dist/app.js"></script>
   </body>
 </html>
