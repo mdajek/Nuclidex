@@ -20,7 +20,7 @@ export function applyDecayColor(tile: HTMLDivElement, nuclide: Nuclide): void {
 
   // Create the decay color tooltip
 
-  tile.title = formatDecayColorTooltip(nuclide, result);
+tile.dataset.tooltip = formatDecayColorTooltip(nuclide, result);
 
   // Clear the previous background image
 

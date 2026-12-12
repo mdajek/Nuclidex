@@ -11,15 +11,18 @@ import { initializeChartSelection } from "./interaction/chartSelection.js";
 import { initializeNuclideSearch } from "./search/initializeNuclideSearch.js";
 import { initializeNuclideDetails } from "./details/nuclideDetails.js";
 import { renderFooter } from "./utils/renderFooter.js";
+import { initializeTooltips } from "./tooltips/tooltipManager.js";
 
 import {
     initializeDecayVisualization
 } from "./visualization/initializeDecayVisualization.js";
 
 const appName = "Nuclidex";
-const appVersion = "0.4.0";
+const appVersion = "0.5.0";
 
 async function initializeApp(): Promise<void> {
+  initializeTooltips();
+
   console.log(`${appName} v${appVersion}`);
 
   console.log("Initializing application...");

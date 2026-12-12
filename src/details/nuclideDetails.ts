@@ -42,6 +42,57 @@ function createPropertyTable(parent: HTMLElement): HTMLDListElement {
   return table;
 }
 
+
+// Tooltip keys for nuclear properties
+
+const propertyTooltipKeys = new Map<string, string>([
+  ["Symbol", "physics.symbol"],
+  ["Atomic number (Z)", "physics.atomicNumber"],
+  ["Neutron number (N)", "physics.neutronNumber"],
+  ["Mass number (A)", "physics.massNumber"],
+  ["Nuclear state index", "physics.stateIndex"],
+
+  ["Stability", "physics.stability"],
+  ["Half-life", "physics.halfLife"],
+  ["Half-life (seconds)", "physics.halfLife"],
+  ["Excitation energy", "physics.excitationEnergy"],
+  ["Spin and parity", "physics.spinParity"],
+  ["Isospin", "physics.isospin"],
+
+  ["Decay modes", "physics.decayModes"],
+  ["Data coverage", "physics.decayCoverage"],
+  ["Reported branching ratio", "physics.branchingRatio"],
+  ["Q-value", "physics.qValue"],
+  ["Daughter nuclide", "physics.daughterNuclide"],
+  ["Daughter state index", "physics.stateIndex"],
+
+  ["Atomic mass", "physics.atomicMass"],
+  ["Mass excess", "physics.massExcess"],
+  ["Binding energy per nucleon", "physics.bindingEnergy"],
+  ["Neutron separation energy", "physics.neutronSeparationEnergy"],
+  ["Proton separation energy", "physics.protonSeparationEnergy"],
+
+  ["Charge radius", "physics.chargeRadius"],
+  ["Magnetic dipole moment", "physics.magneticMoment"],
+  ["Electric quadrupole moment", "physics.quadrupoleMoment"],
+
+  ["Natural abundance", "physics.naturalAbundance"],
+  ["Discovery year", "physics.discoveryYear"],
+
+  ["Level index", "physics.levelIndex"],
+
+  ["Beta-minus decay", "physics.qValue"],
+  ["Beta-delayed neutron emission", "physics.qValue"],
+  ["Alpha decay", "physics.qValue"],
+  ["Electron capture", "physics.qValue"],
+
+  ["Source", "data.source"],
+  ["Record ID", "data.recordId"],
+  ["Extraction date", "data.extractionDate"],
+  ["Version", "data.version"],
+  ["Original report", "data.originalReport"]
+]);
+
 // Add an individual property
 
 function addProperty(
@@ -53,7 +104,15 @@ function addProperty(
   const content = document.createElement("dd");
 
   name.textContent = label;
-  content.textContent = String(value ?? "—");
+  content.textContent = String(value ?? "\u2014");
+
+  // Assign the tooltip definition
+
+  const tooltipKey = propertyTooltipKeys.get(label);
+
+  if (tooltipKey !== undefined) {
+    name.dataset.tooltipKey = tooltipKey;
+  }
 
   table.append(name, content);
 }

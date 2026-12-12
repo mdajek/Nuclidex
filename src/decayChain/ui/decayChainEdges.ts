@@ -118,11 +118,42 @@ export function renderDecayChainEdges(
         layer.appendChild(path);
 
         const mode = formatDecayModes({ ...parent, decays: [edge.decay] });
-        const ratio = formatBranchingRatio(parent, edge.decay);
-        const label = addText(`${mode} | ${ratio}`, labelX, labelY, "decay-chain-edge-label");
-        label.setAttribute("data-edge-mode", mode);
-        label.setAttribute("data-edge-ratio", ratio);
-        addText(`T\u00bd = ${formatHalfLife(parent)}`, labelX, labelY + 24, "decay-chain-edge-half-life");
+const ratio = formatBranchingRatio(parent, edge.decay);
+const halfLife = formatHalfLife(parent);
+
+const tooltipContent = [
+    "Nuclear decay",
+    "",
+    `Decay mode: ${mode}`,
+    `Branching ratio: ${ratio}`,
+    `Parent half-life: ${halfLife}`,
+    "",
+    target === undefined
+        ? "Daughter nuclear state not uniquely identified."
+        : "The arrow connects the parent and daughter nuclear states."
+].join("\n");
+
+path.setAttribute("data-tooltip", tooltipContent);
+
+const label = addText(
+    `${mode} | ${ratio}`,
+    labelX,
+    labelY,
+    "decay-chain-edge-label"
+);
+
+label.setAttribute("data-edge-mode", mode);
+label.setAttribute("data-edge-ratio", ratio);
+label.setAttribute("data-tooltip", tooltipContent);
+
+const halfLifeLabel = addText(
+    `T\u00bd = ${halfLife}`,
+    labelX,
+    labelY + 24,
+    "decay-chain-edge-half-life"
+);
+
+halfLifeLabel.setAttribute("data-tooltip", tooltipContent);
     }
 
     // Reserve room for the additional routing lanes and unresolved products.

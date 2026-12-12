@@ -1,4 +1,3 @@
-
 import type { Nuclide } from "../types/nuclide.js";
 
 import type {
@@ -54,19 +53,18 @@ export function formatDecayColorTooltip(
 ): string {
   const lines: string[] = [];
 
+  const neutronNumber = nuclide.massNumber - nuclide.atomicNumber;
+
   lines.push(
-    `A = ${nuclide.massNumber}, Z = ${nuclide.atomicNumber}`,
+    `A = ${nuclide.massNumber}, Z = ${nuclide.atomicNumber}, N = ${neutronNumber}`,
   );
 
-  
   // Identify the nuclear state
 
   if (nuclide.stateIndex === 0) {
     lines.push("Nuclear state: Ground state");
   } else {
-    lines.push(
-      `Nuclear state: Isomer (state index ${nuclide.stateIndex})`,
-    );
+    lines.push(`Nuclear state: Isomer (state index ${nuclide.stateIndex})`);
 
     // Display excitation energy
 
@@ -81,13 +79,9 @@ export function formatDecayColorTooltip(
         "less-than-or-equal": "≤",
       };
 
-      const qualifier = energy.qualifier
-        ? qualifiers[energy.qualifier]
-        : "";
+      const qualifier = energy.qualifier ? qualifiers[energy.qualifier] : "";
 
-      const estimated = energy.estimated
-        ? " (estimated)"
-        : "";
+      const estimated = energy.estimated ? " (estimated)" : "";
 
       lines.push(
         `Excitation energy: ${qualifier}${energy.value} keV${estimated}`,
@@ -110,16 +104,13 @@ export function formatDecayColorTooltip(
     lines.push("Color proportions:");
 
     const hasDelayedNeutron = result.segments.some(
-      segment => segment.category === "beta-delayed-neutron",
+      (segment) => segment.category === "beta-delayed-neutron",
     );
 
     for (const segment of result.segments) {
       let label = categoryLabels[segment.category];
 
-      if (
-        segment.category === "beta-minus" &&
-        hasDelayedNeutron
-      ) {
+      if (segment.category === "beta-minus" && hasDelayedNeutron) {
         label = "β⁻ without delayed neutron";
       }
 
@@ -127,11 +118,11 @@ export function formatDecayColorTooltip(
         const modes = nuclide.decays ?? [];
 
         const hasOneNeutron = modes.some(
-          decay => decay.mode === "beta-delayed-neutron",
+          (decay) => decay.mode === "beta-delayed-neutron",
         );
 
         const hasTwoNeutrons = modes.some(
-          decay => decay.mode === "beta-delayed-two-neutrons",
+          (decay) => decay.mode === "beta-delayed-two-neutrons",
         );
 
         if (hasOneNeutron && !hasTwoNeutrons) {
@@ -141,18 +132,13 @@ export function formatDecayColorTooltip(
         }
       }
 
-      const percentage = Number(
-        (segment.ratio * 100).toPrecision(6),
-      );
+      const percentage = Number((segment.ratio * 100).toPrecision(6));
 
       lines.push(`${label}: ${percentage}%`);
     }
   }
 
-  if (
-    nuclide.stability !== "stable" &&
-    nuclide.decayCoverage !== "complete"
-  ) {
+  if (nuclide.stability !== "stable" && nuclide.decayCoverage !== "complete") {
     lines.push("");
     lines.push("Decay data completeness not confirmed.");
   }

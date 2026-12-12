@@ -10,341 +10,363 @@
     <link rel="stylesheet" href="./css/decayChain.css" />
   </head>
   <body>
-    <header>
-      <h1>Nuclidex</h1>
-      <p>Interactive chart of nuclides and nuclear physics tools</p>
+    <header id="app-header">
+      <div class="app-brand">
+        <h1>Nuclidex</h1>
+        <p>Interactive chart of nuclides and nuclear physics tools</p>
+      </div>
+
+      <nav id="module-navigation" aria-label="Application modules">
+        <a href="./index.html" class="module-link" aria-current="page">
+          Chart of Nuclides
+        </a>
+      </nav>
     </header>
 
     <main>
       <section id="nuclide-chart-section">
         <h2>Chart of Nuclides</h2>
 
+        <!-- Nuclide search -->
 
-<!-- Nuclide search -->
+        <div id="nuclide-search">
+          <form id="nuclide-search-form" role="search">
+            <input
+              id="nuclide-search-input"
+              type="search"
+              placeholder="Search nuclide (e.g. Xe-135)"
+              aria-label="Search nuclide"
+              autocomplete="off"
+              spellcheck="false"
+            />
 
-<div id="nuclide-search">
+            <button id="nuclide-search-button" type="submit">Search</button>
+          </form>
 
-  <form id="nuclide-search-form" role="search">
+          <div id="nuclide-search-results" hidden></div>
 
-    <input
-      id="nuclide-search-input"
-      type="search"
-      placeholder="Search nuclide (e.g. Xe-135)"
-      aria-label="Search nuclide"
-      autocomplete="off"
-      spellcheck="false"
-    />
-
-    <button
-      id="nuclide-search-button"
-      type="submit"
-    >
-      Search
-    </button>
-
-  </form>
-
-  <div
-    id="nuclide-search-results"
-    hidden
-  ></div>
-
-  <div
-    id="nuclide-search-status"
-    role="status"
-    aria-live="polite"
-  ></div>
-
-</div>
-
-<div id="chart-toolbar">
-
-  <div class="chart-zoom-controls">
-
-    <button
-      id="chart-zoom-out"
-      type="button"
-      title="Zoom out"
-      aria-label="Zoom out"
-    >
-      â’
-    </button>
-
-    <output
-      id="chart-zoom-indicator"
-      aria-label="Zoom level"
-    >
-      100%
-    </output>
-
-    <button
-      id="chart-zoom-in"
-      type="button"
-      title="Zoom in"
-      aria-label="Zoom in"
-    >
-      +
-    </button>
-
-    <button
-      id="chart-zoom-reset"
-      type="button"
-      title="Reset zoom to 100%"
-    >
-      Reset
-    </button>
-
-    <button
-      id="chart-zoom-fit"
-      type="button"
-      title="Fit the entire chart into the viewport"
-    >
-      Fit map
-    </button>
-
-    <button
-  id="chart-clear-selection"
-  type="button"
-  title="Clear the current nuclide selection"
-  disabled
->
-  Clear selection
-</button>
-
-  </div>
-
-</div>
-
-
-        <div id="chart-frame">
-
-    <div class="chart-axis-title chart-axis-title-z">
-        Proton number (Z)
-    </div>
-
-    <div id="chart-viewport">
-        <div id="nuclide-chart"></div>
-    </div>
-
-            <div class="chart-axis-title chart-axis-title-n">
-          Neutron number (N)
+          <div
+            id="nuclide-search-status"
+            role="status"
+            aria-live="polite"
+          ></div>
         </div>
 
-      </div>
+        <div id="chart-toolbar">
+          <div class="chart-zoom-controls">
+            <label class="tooltip-toggle">
+              <input id="show-tooltips" type="checkbox" />
+              Show tooltips
+            </label>
 
-      <section id="decay-legend">
-        <h3>Decay Mode Legend</h3>
+            <span class="toolbar-separator" aria-hidden="true"></span>
+            <button
+              id="chart-zoom-out"
+              type="button"
+              data-tooltip-key="chart.zoomOut"
+              aria-label="Zoom out"
+            >
+              &#8722;
+            </button>
 
-        <ul id="decay-legend-items"></ul>
+            <output id="chart-zoom-indicator" aria-label="Zoom level">
+              100%
+            </output>
 
-<p class="legend-note">
-  The legend includes all supported decay color categories,
-  including those not currently displayed on the chart.
-</p>
+            <button
+              id="chart-zoom-in"
+              type="button"
+              data-tooltip-key="chart.zoomIn"
+              aria-label="Zoom in"
+            >
+              +
+            </button>
 
-<h3>Nuclear State Symbols</h3>
+            <button
+              id="chart-zoom-reset"
+              type="button"
+              data-tooltip-key="chart.zoomReset"
+            >
+              Reset
+            </button>
 
-<ul id="nuclear-state-legend">
+            <button
+              id="chart-zoom-fit"
+              type="button"
+              data-tooltip-key="chart.zoomFit"
+            >
+              Fit map
+            </button>
 
-  <li>
-    <span class="state-legend-symbol">m</span>
-    <span>Isomeric state</span>
-  </li>
+            <button
+              id="chart-clear-selection"
+              type="button"
+              data-tooltip-key="chart.clearSelection"
+              disabled
+            >
+              Clear selection
+            </button>
+          </div>
+        </div>
 
-  <li>
-    <span class="state-legend-symbol">m1</span>
-    <span>First indexed isomeric state</span>
-  </li>
+        <div id="chart-frame">
+          <div class="chart-axis-title chart-axis-title-z">
+            <div
+              class="chart-axis-title chart-axis-title-z"
+              data-tooltip-key="physics.atomicNumber"
+            >
+              Proton number (Z)
+            </div>
+          </div>
 
-  <li>
-    <span class="state-legend-symbol">m2</span>
-    <span>Second indexed isomeric state</span>
-  </li>
+          <div id="chart-viewport">
+            <div id="nuclide-chart"></div>
+          </div>
 
-  <li>
-    <span class="state-legend-symbol">m3â€¦</span>
-    <span>Additional indexed isomeric states</span>
-  </li>
+          <div class="chart-axis-title chart-axis-title-n">
+            <div
+              class="chart-axis-title chart-axis-title-n"
+              data-tooltip-key="physics.neutronNumber"
+            >
+              Neutron number (N)
+            </div>
+          </div>
+        </div>
 
-</ul>
+        <section id="decay-legend">
+          <h3>Decay Mode Legend</h3>
 
-<p class="legend-note">
-  Isomer colors represent their respective decay properties.
-  The numbering follows the internal nuclear state index.
-</p>
+          <ul id="decay-legend-items"></ul>
 
+          <p class="legend-note">
+            The legend includes all supported decay color categories, including
+            those not currently displayed on the chart.
+          </p>
+
+          <h3>Nuclear State Symbols</h3>
+
+          <ul id="nuclear-state-legend">
+            <li>
+              <span class="state-legend-symbol">m</span>
+              <span>Isomeric state</span>
+            </li>
+
+            <li>
+              <span class="state-legend-symbol">m1</span>
+              <span>First indexed isomeric state</span>
+            </li>
+
+            <li>
+              <span class="state-legend-symbol">m2</span>
+              <span>Second indexed isomeric state</span>
+            </li>
+
+            <li>
+              <span class="state-legend-symbol">m3â€¦</span>
+              <span>Additional indexed isomeric states</span>
+            </li>
+          </ul>
+
+          <p class="legend-note">
+            Isomer colors represent their respective decay properties. The
+            numbering follows the internal nuclear state index.
+          </p>
+        </section>
       </section>
 
-    </section>
+      <aside id="nuclide-details">
+        <h2>Nuclide Details</h2>
 
-    <aside id="nuclide-details">
-
-  <h2>Nuclide Details</h2>
-
-    <button
-      id="decay-chain-open"
-      type="button"
-      disabled
-  >
-      Explore decay chain
-  </button>
-<div id="nuclide-details-content">
-    <p class="nuclide-details-empty">
-      Select a nuclide on the chart or use the search.
-    </p>
-  </div>
-
-</aside>
-
+        <button id="decay-chain-open" type="button" disabled>
+          Explore decay chain
+        </button>
+        <div id="nuclide-details-content">
+          <p class="nuclide-details-empty">
+            Select a nuclide on the chart or use the search.
+          </p>
+        </div>
+      </aside>
     </main>
 
-    
-<footer id="app-footer">
+    <footer id="app-footer">
+      <div class="footer-grid">
+        <section class="footer-section">
+          <h3>Nuclidex</h3>
 
-  <div class="footer-grid">
+          <p>Interactive chart of nuclides and nuclear physics tools.</p>
 
-    <section class="footer-section">
-      <h3>Nuclidex</h3>
+          <p>Created by MichaĹ‚ Dajek</p>
 
-      <p>
-        Interactive chart of nuclides and nuclear physics tools.
-      </p>
+          <p id="app-version"></p>
 
-      <p>Created by MichaĹ‚ Dajek</p>
+          <a
+            href="https://github.com/mdajek/Nuclidex"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub repository
+          </a>
 
-      <p id="app-version"></p>
+          <a
+            href="https://github.com/mdajek/Nuclidex/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Report an issue
+          </a>
+        </section>
 
-      <a
-        href="https://github.com/mdajek/Nuclidex"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub repository
-      </a>
+        <section class="footer-section">
+          <h3>Nuclear Data Sources</h3>
 
-      <a
-        href="https://github.com/mdajek/Nuclidex/issues"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Report an issue
-      </a>
-    </section>
+          <ul id="footer-data-sources"></ul>
 
-    <section class="footer-section">
-      <h3>Nuclear Data Sources</h3>
+          <p id="footer-dataset-generated"></p>
+          <p id="footer-index-generated"></p>
+          <p id="footer-dataset-schema"></p>
+        </section>
+      </div>
 
-      <ul id="footer-data-sources"></ul>
+      <div class="footer-bottom">
+        <p>Â© 2026 MichaĹ‚ Dajek â€” Nuclidex</p>
 
-      <p id="footer-dataset-generated"></p>
-      <p id="footer-index-generated"></p>
-      <p id="footer-dataset-schema"></p>
-    </section>
+        <p>
+          For educational and scientific purposes. Nuclear data may be
+          incomplete or subject to revision.
+        </p>
 
-  </div>
+        <p>
+          Nuclidex is an independent project and is not affiliated with the
+          nuclear data providers listed above.
+        </p>
+      </div>
+    </footer>
 
-  <div class="footer-bottom">
-    <p>Â© 2026 MichaĹ‚ Dajek â€” Nuclidex</p>
-
-    <p>
-      For educational and scientific purposes.
-      Nuclear data may be incomplete or subject to revision.
-    </p>
-
-    <p>
-      Nuclidex is an independent project and is not affiliated
-      with the nuclear data providers listed above.
-    </p>
-  </div>
-
-</footer>
-
-
-    
     <!-- Decay Chain Explorer -->
 
     <section
-        id="decay-chain-window"
-        role="dialog"
-        aria-labelledby="decay-chain-title"
-        hidden
+      id="decay-chain-window"
+      role="dialog"
+      aria-labelledby="decay-chain-title"
+      hidden
     >
-
-        <div id="decay-chain-titlebar">
-
-            <div id="decay-chain-title">Decay chain explorer (0 chains selected)</div>
-
-            <div class="decay-chain-window-controls">
-
-                <button
-                    id="decay-chain-minimize"
-                    type="button"
-                    aria-label="Minimize"
-                    disabled
-                >&#8722;</button>
-
-                <button
-                    id="decay-chain-maximize"
-                    type="button"
-                    aria-label="Maximize"
-                    disabled
-                >&#9633;</button>
-
-                <button
-                    id="decay-chain-close"
-                    type="button"
-                    aria-label="Close"
-                >&#215;</button>
-
-            </div>
-
+      <div id="decay-chain-titlebar">
+        <div id="decay-chain-title">
+          Decay chain explorer (0 chains selected)
         </div>
 
-        <div id="decay-chain-toolbar">
-    <div class="decay-chain-toolbar-group">
-        <label class="decay-chain-add-more-label">
+        <div class="decay-chain-window-controls">
+          <button
+            id="decay-chain-minimize"
+            type="button"
+            aria-label="Minimize"
+            disabled
+          >
+            &#8722;
+          </button>
+
+          <button
+            id="decay-chain-maximize"
+            type="button"
+            aria-label="Maximize"
+            disabled
+          >
+            &#9633;
+          </button>
+
+          <button id="decay-chain-close" type="button" aria-label="Close">
+            &#215;
+          </button>
+        </div>
+      </div>
+
+      <div id="decay-chain-toolbar">
+        <div class="decay-chain-toolbar-group">
+          <label
+            class="decay-chain-add-more-label"
+            data-tooltip-key="decayChain.addMore"
+          >
             <input id="decay-chain-add-more" type="checkbox" />
             Add more chains
-        </label>
-        <button id="decay-chain-clear-all" type="button" disabled>Clear all</button>
-    </div>
-    <div class="decay-chain-toolbar-group">
-        <span class="decay-chain-toolbar-caption">Decay labels:</span>
-        <label class="decay-chain-label-option">
+          </label>
+
+          <button
+            id="decay-chain-clear-all"
+            type="button"
+            data-tooltip-key="decayChain.clearAll"
+            disabled
+          >
+            Clear all
+          </button>
+        </div>
+
+        <div class="decay-chain-toolbar-group">
+          <span class="decay-chain-toolbar-caption"> Decay labels: </span>
+
+          <label
+            class="decay-chain-label-option"
+            data-tooltip-key="decayChain.showMode"
+          >
             <input id="decay-chain-show-mode" type="checkbox" checked />
             Decay mode
-        </label>
-        <label class="decay-chain-label-option">
+          </label>
+
+          <label
+            class="decay-chain-label-option"
+            data-tooltip-key="decayChain.showRatio"
+          >
             <input id="decay-chain-show-ratio" type="checkbox" checked />
             Branching ratio
-        </label>
-        <label class="decay-chain-label-option">
+          </label>
+
+          <label
+            class="decay-chain-label-option"
+            data-tooltip-key="decayChain.showHalfLife"
+          >
             <input id="decay-chain-show-half-life" type="checkbox" checked />
             Half-life
-        </label>
-    </div>
-    <div class="decay-chain-toolbar-group">
-        <button id="decay-chain-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
-        <button id="decay-chain-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">&#8722;</button>
-
-        <button id="decay-chain-fit" type="button" title="Fit all chains into the viewport">Fit layout</button>
-    </div>
-</div>
-
-        <div id="decay-chain-viewport">
-
-            <p class="decay-chain-placeholder">
-                Graph visualization under development.
-            </p>
-
+          </label>
         </div>
 
-        <div id="decay-chain-statusbar"
-            aria-live="polite">
-            No decay chain selected.
-        </div>
+        <div class="decay-chain-toolbar-group">
+          <button
+            id="decay-chain-zoom-in"
+            type="button"
+            data-tooltip-key="decayChain.zoomIn"
+            aria-label="Zoom in"
+          >
+            +
+          </button>
 
+          <button
+            id="decay-chain-zoom-out"
+            type="button"
+            data-tooltip-key="decayChain.zoomOut"
+            aria-label="Zoom out"
+          >
+            &#8722;
+          </button>
+
+          <button
+            id="decay-chain-fit"
+            type="button"
+            data-tooltip-key="decayChain.fit"
+          >
+            Fit layout
+          </button>
+        </div>
+      </div>
+
+      <div id="decay-chain-viewport">
+        <p class="decay-chain-placeholder">
+          Graph visualization under development.
+        </p>
+      </div>
+
+      <div id="decay-chain-statusbar" aria-live="polite">
+        No decay chain selected.
+      </div>
     </section>
-<script type="module" src="./dist/app.js"></script>
+    <script type="module" src="./dist/app.js"></script>
   </body>
 </html>
