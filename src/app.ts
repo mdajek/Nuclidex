@@ -1,3 +1,4 @@
+﻿import { initializeDecayChainWindow } from "./decayChain/ui/decayChainWindow.js";
 import { initializeIsomericTransitions } from "./visualization/initializeIsomericTransitions.js";
 import { loadNuclearData } from "./data/dataLoader.js";
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
@@ -16,7 +17,7 @@ import {
 } from "./visualization/initializeDecayVisualization.js";
 
 const appName = "Nuclidex";
-const appVersion = "0.3.0";
+const appVersion = "0.4.0";
 
 async function initializeApp(): Promise<void> {
   console.log(`${appName} v${appVersion}`);
@@ -77,6 +78,7 @@ async function initializeApp(): Promise<void> {
     initializeNuclideDetails(repository);
     initializeDecayVisualization(repository);
     initializeIsomericTransitions(repository);
+    initializeDecayChainWindow(repository);
 
     // Render application footer
 
@@ -88,3 +90,5 @@ async function initializeApp(): Promise<void> {
 }
 
 void initializeApp();
+
+

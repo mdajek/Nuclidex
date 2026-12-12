@@ -1,0 +1,641 @@
+/* Decay Chain Explorer */
+
+#decay-chain-window {
+
+    position: fixed;
+
+    top: 100px;
+    left: 100px;
+
+    width: 720px;
+    height: 420px;
+
+    min-width: min(320px, 100vw);
+    min-height: min(200px, 100vh);
+
+    max-width: 100vw;
+    max-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid #808080;
+    border-radius: 0;
+
+    box-shadow: 0 6px 24px #00000080;
+
+    overflow: hidden;
+    resize: both;
+
+    z-index: 1000;
+}
+
+#decay-chain-window[hidden] {
+    display: none;
+}
+
+
+/* Explorer open button */
+
+#decay-chain-open {
+
+    width: 100%;
+
+    margin: 0 0 12px;
+    padding: 8px 12px;
+
+    background-color: var(--color-axis);
+    color: var(--color-text);
+
+    border: 1px solid #707070;
+
+    cursor: pointer;
+}
+
+#decay-chain-open:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+
+/* Window title bar */
+
+#decay-chain-titlebar {
+
+    display: flex;
+    align-items: center;
+
+    min-height: 34px;
+
+    background-color: #404040;
+
+    border-bottom: 1px solid #707070;
+
+    user-select: none;
+}
+
+#decay-chain-title {
+
+    flex: 1;
+
+    min-width: 0;
+    padding: 8px 12px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    cursor: move;
+    touch-action: none;
+}
+
+
+/* Window control buttons */
+
+.decay-chain-window-controls {
+
+    display: flex;
+
+    align-self: stretch;
+}
+
+.decay-chain-window-controls button {
+
+    width: 34px;
+
+    background-color: transparent;
+    color: var(--color-text);
+
+    border: none;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.decay-chain-window-controls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.decay-chain-window-controls button:hover:not(:disabled) {
+    background-color: #606060;
+}
+
+#decay-chain-close:hover {
+    background-color: #a44747;
+}
+
+
+/* Explorer toolbar */
+
+#decay-chain-toolbar {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    padding: 8px;
+
+    background-color: var(--color-axis);
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+#decay-chain-toolbar button {
+
+    min-width: 30px;
+
+    padding: 5px 10px;
+
+    background-color: #404040;
+    color: var(--color-text);
+
+    border: 1px solid #707070;
+
+    cursor: pointer;
+}
+
+#decay-chain-toolbar button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#decay-chain-zoom-indicator {
+
+    min-width: 50px;
+
+    text-align: center;
+    font-size: 12px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Graph viewport */
+
+#decay-chain-viewport {
+
+    position: relative;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    background-color: var(--color-background);
+
+    overflow: hidden;
+}
+
+.decay-chain-placeholder {
+
+    margin: 20px;
+
+    font-size: 13px;
+
+    color: var(--color-text-secondary);
+}
+
+
+/* Explorer status bar */
+
+#decay-chain-statusbar {
+
+    padding: 7px 12px;
+
+    background-color: var(--color-axis);
+
+    border-top: 1px solid var(--color-border);
+
+    font-size: 11px;
+
+    color: var(--color-text-secondary);
+}
+
+
+/* Decay chain graph stage */
+
+.decay-chain-stage {
+
+    --chart-zoom: 1;
+    --nuclide-tile-size: 64px;
+
+    position: relative;
+
+    transform-origin: 0 0;
+}
+
+
+/* Decay chain nuclide tiles */
+
+.decay-chain-stage .decay-chain-tile {
+
+    position: absolute;
+
+    width: var(--nuclide-tile-size);
+    height: var(--nuclide-tile-size);
+
+    border-radius: 0;
+
+    z-index: 2;
+}
+
+
+/* Root nuclide */
+
+.decay-chain-stage .decay-chain-tile--root {
+
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+}
+
+
+/* Incomplete nuclear data */
+
+.decay-chain-tile[data-node-status="missing-data"],
+.decay-chain-tile[data-node-status="unresolved-state"],
+.decay-chain-tile[data-node-status="unknown-stability"] {
+
+    border: 1px dashed #a0a0a0;
+}
+
+
+/* Temporary scrolling before viewport controls */
+
+#decay-chain-viewport {
+
+    overflow: auto;
+}
+
+
+/* V.8.4: Multiple decay chains and edge layer */
+.decay-chain-add-more-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+.decay-chain-add-more-label input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #808080;
+}
+#decay-chain-viewport {
+    overflow-x: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+.decay-chain-list-item {
+    position: relative;
+    width: max-content;
+    min-width: 100%;
+    border-bottom: 1px solid var(--color-border);
+}
+.decay-chain-list-heading {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+}
+.decay-chain-edge-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+.decay-chain-edge-label {
+    fill: #ffe000;
+    font-size: 11px;
+    font-weight: bold;
+    text-anchor: middle;
+    paint-order: stroke fill;
+    stroke: #181818;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+.decay-chain-edge-half-life {
+    fill: #e0e0e0;
+    font-size: 10px;
+    text-anchor: middle;
+    paint-order: stroke fill;
+    stroke: #181818;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+/* V.8.4: Edge label controls */
+.decay-chain-label-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+.decay-chain-label-option input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #808080;
+}
+.decay-chain-edge-half-life {
+    fill: #e0e0e0;
+    font-size: 11px;
+}
+
+/* V.8.5: Compact toolbar */
+#decay-chain-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+#decay-chain-toolbar .decay-chain-toolbar-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+#decay-chain-toolbar .decay-chain-toolbar-group + .decay-chain-toolbar-group {
+    border-left: 1px solid #707070;
+    padding-left: 7px;
+}
+#decay-chain-toolbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+#decay-chain-toolbar input[type="checkbox"] {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    background: #242424;
+    border: 1px solid #909090;
+    border-radius: 0;
+    cursor: pointer;
+}
+#decay-chain-toolbar input[type="checkbox"]:checked {
+    background: #707070;
+    border-color: #b0b0b0;
+}
+#decay-chain-toolbar input[type="checkbox"]:checked::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    clip-path: polygon(0 45%, 16% 30%, 39% 57%, 84% 7%, 100% 23%, 39% 91%);
+}
+#decay-chain-toolbar button {
+    flex: 0 0 auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 2px 6px;
+    font-size: 11px;
+    line-height: 16px;
+    border-radius: 0;
+    white-space: nowrap;
+}
+#decay-chain-toolbar button:hover:not(:disabled) {
+    background: #555;
+}
+#decay-chain-toolbar :focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 1px;
+}
+@media (forced-colors: active) {
+    #decay-chain-toolbar input[type="checkbox"] { appearance: auto; }
+    #decay-chain-toolbar input[type="checkbox"]:checked::before { content: none; }
+}
+
+/* V.8.5: Pointer panning */
+
+#decay-chain-viewport.is-panning,
+#decay-chain-viewport.is-panning * {
+
+    cursor: grabbing !important;
+
+    user-select: none;
+}
+
+#decay-chain-viewport {
+
+    overscroll-behavior: contain;
+
+    scroll-behavior: auto;
+}
+
+
+
+/* Explorer chain management */
+
+.decay-chain-toolbar-caption {
+
+    font-size: 11px;
+
+    color: var(--color-text-secondary);
+
+    white-space: nowrap;
+}
+
+
+#decay-chain-viewport {
+
+    container-type: inline-size;
+}
+
+
+.decay-chain-list-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 4px 12px;
+
+    box-sizing: border-box;
+
+    position: sticky;
+
+    left: 0;
+
+    width: 100cqw;
+
+    max-width: 100%;
+}
+
+
+.decay-chain-list-heading h3 {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    font-weight: normal;
+}
+
+
+.decay-chain-remove {
+
+    height: 22px;
+
+    padding: 2px 8px;
+
+    font-size: 11px;
+
+    color: #e0e0e0;
+
+    background: #404040;
+
+    border: 1px solid #707070;
+
+    border-radius: 0;
+
+    cursor: pointer;
+}
+
+
+.decay-chain-remove:hover {
+
+    background: #555555;
+}
+
+
+.decay-chain-remove:focus-visible {
+
+    outline: 1px solid white;
+}
+
+
+/* V.8.6: Explorer window controls */
+
+#decay-chain-window.is-maximized {
+
+    top: 6px !important;
+    left: 6px !important;
+
+    width: calc(100vw - 12px) !important;
+    height: calc(100vh - 12px) !important;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+    min-height: 0;
+
+    resize: none;
+}
+
+
+#decay-chain-window.is-minimized {
+
+    height: auto !important;
+
+    min-height: 0;
+
+    resize: none;
+}
+
+
+#decay-chain-window.is-minimized
+#decay-chain-toolbar,
+
+#decay-chain-window.is-minimized
+#decay-chain-viewport,
+
+#decay-chain-window.is-minimized
+#decay-chain-statusbar {
+
+    display: none;
+}
+
+
+#decay-chain-window.is-maximized
+#decay-chain-title {
+
+    cursor: default;
+}
+
+
+#decay-chain-titlebar {
+
+    flex-shrink: 0;
+}
+
+
+/* Window control buttons */
+
+.decay-chain-window-controls button {
+
+    border-radius: 0;
+}
+
+
+.decay-chain-window-controls button:hover:not(:disabled) {
+
+    background-color: #555555;
+}
+
+
+/* V.9: Decay chain tile interaction */
+
+#decay-chain-viewport .decay-chain-tile {
+
+    cursor: pointer;
+}
+
+
+#decay-chain-viewport .decay-chain-tile:hover {
+
+    outline: 2px solid #ffe000;
+
+    outline-offset: -2px;
+}
+
+
+#decay-chain-viewport .decay-chain-tile:focus-visible {
+
+    outline: 2px solid #ffe000;
+
+    outline-offset: -2px;
+}
