@@ -1,7 +1,4 @@
-
-import type {
-  DecayColorSegmentCategory,
-} from "./getDecayColorSegments.js";
+import type { DecayColorSegmentCategory } from "./getDecayColorSegments.js";
 
 // Human-readable legend labels
 
@@ -16,20 +13,16 @@ const legendLabels: Record<DecayColorSegmentCategory, string> = {
   "double-electron-capture": "2EC — Double electron capture",
   "double-beta-plus-family": "2β⁺ — Decay family",
 
-  "electron-capture-beta-plus":
-    "EC + β⁺ — Source-reported combined rate",
+  "electron-capture-beta-plus": "EC + β⁺ — Source-reported combined rate",
 
-  "electron-capture-beta-plus-combined":
-    "EC / β⁺ — Combined color category",
+  "electron-capture-beta-plus-combined": "EC / β⁺ — Combined color category",
 
   "proton-emission": "p / 2p — Proton emission",
   "neutron-emission": "n / 2n — Neutron emission",
 
-  "beta-delayed-neutron":
-    "β⁻n / β⁻2n — Beta-delayed neutron emission",
+  "beta-delayed-neutron": "β⁻n / β⁻2n — Beta-delayed neutron emission",
 
-  "beta-delayed-proton":
-    "β⁺p — Beta-delayed proton emission",
+  "beta-delayed-proton": "β⁺p — Beta-delayed proton emission",
 
   "electron-capture-delayed-proton":
     "ECp — Electron-capture-delayed proton emission",
@@ -54,6 +47,7 @@ function createLegendItem(
 
   item.className = "decay-legend-item";
   item.dataset.legendKey = key;
+  item.dataset.tooltipKey = `decay.${key}`;
 
   // Create the color swatch
 
@@ -65,9 +59,7 @@ function createLegendItem(
   swatch.setAttribute("aria-hidden", "true");
 
   if (dashed) {
-    swatch.classList.add(
-      "decay-legend-swatch--dashed",
-    );
+    swatch.classList.add("decay-legend-swatch--dashed");
   }
 
   // Create the text label
@@ -85,16 +77,12 @@ function createLegendItem(
 // Generate the decay mode legend
 
 export function renderDecayLegend(): void {
-  const chart =
-    document.getElementById("nuclide-chart");
+  const chart = document.getElementById("nuclide-chart");
 
-  const legend =
-    document.getElementById("decay-legend-items");
+  const legend = document.getElementById("decay-legend-items");
 
   if (!chart || !legend) {
-    throw new Error(
-      "Chart or decay legend container not found.",
-    );
+    throw new Error("Chart or decay legend container not found.");
   }
 
   // Collect color categories and statuses
@@ -102,14 +90,12 @@ export function renderDecayLegend(): void {
   const usedCategories = new Set<string>();
   const usedStatuses = new Set<string>();
 
-  const nuclearStates =
-    chart.querySelectorAll<HTMLDivElement>(
-      ".nuclide-tile--detailed, .nuclide-isomer",
-    );
+  const nuclearStates = chart.querySelectorAll<HTMLDivElement>(
+    ".nuclide-tile--detailed, .nuclide-isomer",
+  );
 
-  nuclearStates.forEach(tile => {
-    const categories =
-      tile.dataset.decayColorCategories ?? "";
+  nuclearStates.forEach((tile) => {
+    const categories = tile.dataset.decayColorCategories ?? "";
 
     for (const category of categories.split(" ")) {
       if (category !== "") {
@@ -117,8 +103,7 @@ export function renderDecayLegend(): void {
       }
     }
 
-    const status =
-      tile.dataset.decayColorStatus;
+    const status = tile.dataset.decayColorStatus;
 
     if (status !== undefined) {
       usedStatuses.add(status);
@@ -127,15 +112,13 @@ export function renderDecayLegend(): void {
 
   // Create a document fragment
 
-  const fragment =
-    document.createDocumentFragment();
+  const fragment = document.createDocumentFragment();
 
   // Generate all supported decay color entries
 
   for (const [category, label] of Object.entries(legendLabels)) {
     if (
-      (category === "unknown" ||
-        category === "unallocated") &&
+      (category === "unknown" || category === "unallocated") &&
       !usedCategories.has(category)
     ) {
       continue;
@@ -154,11 +137,7 @@ export function renderDecayLegend(): void {
 
   if (usedStatuses.has("stable")) {
     fragment.appendChild(
-      createLegendItem(
-        "stable",
-        "Stable nuclide",
-        "var(--decay-color-stable)",
-      ),
+      createLegendItem("stable", "Stable nuclide", "var(--decay-color-stable)"),
     );
   }
 
@@ -207,8 +186,5 @@ export function renderDecayLegend(): void {
 
   legend.replaceChildren(fragment);
 
-  console.log(
-    "Decay legend entries:",
-    legend.children.length,
-  );
+  console.log("Decay legend entries:", legend.children.length);
 }

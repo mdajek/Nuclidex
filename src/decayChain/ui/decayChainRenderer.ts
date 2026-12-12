@@ -1,259 +1,179 @@
 import { renderDecayChainEdges } from "./decayChainEdges.js";
-import type {
-    DecayChainGraph,
-    DecayChainNode
-} from "../decayChainTypes.js";
+import type { DecayChainGraph, DecayChainNode } from "../decayChainTypes.js";
 
-import {
-    layoutDecayChain,
-    DECAY_CHAIN_TILE_SIZE
-} from "./decayChainLayout.js";
+import { layoutDecayChain, DECAY_CHAIN_TILE_SIZE } from "./decayChainLayout.js";
 
-import type {
-    DecayChainLayout
-} from "./decayChainLayout.js";
+import type { DecayChainLayout } from "./decayChainLayout.js";
 
-import {
-    applyDecayColor
-} from "../../utils/applyDecayColor.js";
+import { applyDecayColor } from "../../utils/applyDecayColor.js";
 
-import {
-    formatHalfLife
-} from "../../utils/formatHalfLife.js";
+import { formatHalfLife } from "../../utils/formatHalfLife.js";
 
-import {
-    formatDecayModes
-} from "../../utils/formatDecayModes.js";
-
+import { formatDecayModes } from "../../utils/formatDecayModes.js";
 
 export interface RenderedDecayChain {
+  stage: HTMLDivElement;
 
-    stage: HTMLDivElement;
-
-    layout: DecayChainLayout;
+  layout: DecayChainLayout;
 }
 
+function createLabel(className: string, value: string): HTMLSpanElement {
+  const label = document.createElement("span");
 
-function createLabel(
-    className: string,
-    value: string
-): HTMLSpanElement {
+  label.className = className;
+  label.textContent = value;
 
-    const label = document.createElement("span");
-
-    label.className = className;
-    label.textContent = value;
-
-    return label;
+  return label;
 }
 
+function formatStateLabel(node: DecayChainNode): string {
+  const stateIndex = node.reference.stateIndex;
 
-function formatStateLabel(
-    node: DecayChainNode
-): string {
+  if (stateIndex === undefined) {
+    return "?";
+  }
 
-    const stateIndex = node.reference.stateIndex;
+  if (stateIndex === 0) {
+    return "";
+  }
 
-    if (stateIndex === undefined) {
-        return "?";
-    }
-
-    if (stateIndex === 0) {
-        return "";
-    }
-
-    return `m${stateIndex}`;
+  return `m${stateIndex}`;
 }
 
+function createDecayChainTile(node: DecayChainNode): HTMLDivElement {
+  const tile = document.createElement("div");
 
-function createDecayChainTile(
-    node: DecayChainNode
-): HTMLDivElement {
+  tile.className = "nuclide-tile decay-chain-tile";
 
-    const tile = document.createElement("div");
+  tile.dataset.nodeId = node.id;
+  tile.dataset.nodeStatus = node.status;
 
-    tile.className =
-        "nuclide-tile decay-chain-tile";
+  tile.dataset.atomicNumber = String(node.reference.atomicNumber);
 
-    tile.dataset.nodeId = node.id;
-    tile.dataset.nodeStatus = node.status;
+  tile.dataset.massNumber = String(node.reference.massNumber);
 
-    tile.dataset.atomicNumber =
-        String(node.reference.atomicNumber);
+  tile.dataset.stateIndex = String(node.reference.stateIndex ?? "?");
 
-    tile.dataset.massNumber =
-        String(node.reference.massNumber);
+  const stateLabel = formatStateLabel(node);
 
-    tile.dataset.stateIndex =
-        String(node.reference.stateIndex ?? "?");
+  const symbol = node.basicNuclide?.symbol ?? "?";
 
+  const nuclearState = node.nuclearState;
 
-    const stateLabel = formatStateLabel(node);
+  const massNumber = createLabel(
+    "nuclide-mass-number",
+    `${node.reference.massNumber}${stateLabel}`,
+  );
 
-    const symbol =
-        node.basicNuclide?.symbol ?? "?";
+  const atomicNumber = createLabel(
+    "nuclide-atomic-number",
+    String(node.reference.atomicNumber),
+  );
 
-    const nuclearState = node.nuclearState;
+  const symbolLabel = createLabel("nuclide-symbol", symbol);
 
+  let halfLifeText = "No data";
+  let decayText = "?";
 
-    const massNumber = createLabel(
-        "nuclide-mass-number",
-        `${node.reference.massNumber}${stateLabel}`
-    );
+  if (nuclearState !== undefined) {
+    tile.classList.add("nuclide-tile--detailed");
 
-    const atomicNumber = createLabel(
-        "nuclide-atomic-number",
-        String(node.reference.atomicNumber)
-    );
+    halfLifeText = formatHalfLife(nuclearState);
 
-    const symbolLabel = createLabel(
-        "nuclide-symbol",
-        symbol
-    );
+    decayText = formatDecayModes(nuclearState);
 
+    applyDecayColor(tile, nuclearState);
+  } else {
+    tile.dataset.decayColorStatus = "unavailable";
 
-    let halfLifeText = "No data";
-    let decayText = "?";
-
-
-    if (nuclearState !== undefined) {
-
-        tile.classList.add(
-            "nuclide-tile--detailed"
-        );
-
-        halfLifeText = formatHalfLife(
-            nuclearState
-        );
-
-        decayText = formatDecayModes(
-            nuclearState
-        );
-
-        applyDecayColor(tile, nuclearState);
-
-    } else {
-
-        tile.dataset.decayColorStatus =
-            "unavailable";
-
-        if (node.status === "unresolved-state") {
-            halfLifeText = "State ?";
-        }
+    if (node.status === "unresolved-state") {
+      halfLifeText = "State ?";
     }
+  }
 
+  const halfLife = createLabel("nuclide-half-life", halfLifeText);
 
-    const halfLife = createLabel(
-        "nuclide-half-life",
-        halfLifeText
-    );
+  const decayModes = createLabel("nuclide-decay-modes", decayText);
 
-    const decayModes = createLabel(
-        "nuclide-decay-modes",
-        decayText
-    );
+  tile.append(massNumber, atomicNumber, symbolLabel, halfLife, decayModes);
 
+  if (!tile.dataset.tooltip) {
+    tile.dataset.tooltip = [
+      `${symbol}-${node.reference.massNumber}${stateLabel}`,
+      "",
+      `Atomic number (Z): ${node.reference.atomicNumber}`,
+      `Neutron number (N): ${
+        node.reference.massNumber - node.reference.atomicNumber
+      }`,
+      `Mass number (A): ${node.reference.massNumber}`,
+      "",
+      `Status: ${node.status}`,
+    ].join("\n");
+  }
 
-    tile.append(
-        massNumber,
-        atomicNumber,
-        symbolLabel,
-        halfLife,
-        decayModes
-    );
+  tile.tabIndex = 0;
 
+  tile.setAttribute("role", "button");
 
-    if (tile.title === "") {
+  const navigationLabel =
+    node.reference.stateIndex === undefined
+      ? "Show ground state for reference"
+      : "Locate nuclear state on the chart";
 
-        tile.title =
-            `${symbol}-${node.reference.massNumber}` +
-            `${stateLabel} | ${node.status}`;
-    }
+  tile.setAttribute(
+    "aria-label",
+    `${symbol}-${node.reference.massNumber}${stateLabel}: ${navigationLabel}`,
+  );
 
+  tile.dataset.tooltip += `\n\nClick: ${navigationLabel}`;
 
-    tile.tabIndex = 0;
-
-    tile.setAttribute("role", "button");
-
-    const navigationLabel =
-        node.reference.stateIndex === undefined
-            ? "Show ground state for reference"
-            : "Locate nuclear state on the chart";
-
-    tile.setAttribute(
-        "aria-label",
-        `${symbol}-${node.reference.massNumber}${stateLabel}: ${navigationLabel}`
-    );
-
-    tile.title += ` | ${navigationLabel}`;
-
-    return tile;
+  return tile;
 }
-
 
 export function renderDecayChain(
-    viewport: HTMLElement,
-    graph: DecayChainGraph
+  viewport: HTMLElement,
+  graph: DecayChainGraph,
 ): RenderedDecayChain {
+  const layout = layoutDecayChain(graph);
 
-    const layout = layoutDecayChain(graph);
+  const stage = document.createElement("div");
 
-    const stage = document.createElement("div");
+  stage.className = "decay-chain-stage";
 
-    stage.className = "decay-chain-stage";
+  stage.style.width = `${layout.width}px`;
+  stage.style.height = `${layout.height}px`;
 
-    stage.style.width = `${layout.width}px`;
-    stage.style.height = `${layout.height}px`;
+  const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
 
+  for (const position of layout.positions) {
+    const node = nodes.get(position.nodeId);
 
-    const nodes = new Map(
-        graph.nodes.map(node => [
-            node.id,
-            node
-        ])
-    );
-
-
-    for (const position of layout.positions) {
-
-        const node = nodes.get(
-            position.nodeId
-        );
-
-        if (node === undefined) {
-            continue;
-        }
-
-        const tile = createDecayChainTile(node);
-
-        tile.style.left = `${position.x}px`;
-        tile.style.top = `${position.y}px`;
-
-        tile.style.width =
-            `${DECAY_CHAIN_TILE_SIZE}px`;
-
-        tile.style.height =
-            `${DECAY_CHAIN_TILE_SIZE}px`;
-
-
-        if (node.id === graph.rootId) {
-
-            tile.classList.add(
-                "decay-chain-tile--root"
-            );
-        }
-
-        stage.appendChild(tile);
+    if (node === undefined) {
+      continue;
     }
 
+    const tile = createDecayChainTile(node);
 
-    renderDecayChainEdges(stage, graph, layout);
+    tile.style.left = `${position.x}px`;
+    tile.style.top = `${position.y}px`;
 
-    viewport.replaceChildren(stage);
+    tile.style.width = `${DECAY_CHAIN_TILE_SIZE}px`;
 
+    tile.style.height = `${DECAY_CHAIN_TILE_SIZE}px`;
 
-    return {
-        stage,
-        layout
-    };
+    if (node.id === graph.rootId) {
+      tile.classList.add("decay-chain-tile--root");
+    }
+
+    stage.appendChild(tile);
+  }
+
+  renderDecayChainEdges(stage, graph, layout);
+
+  viewport.replaceChildren(stage);
+
+  return {
+    stage,
+    layout,
+  };
 }

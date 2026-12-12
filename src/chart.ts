@@ -1,4 +1,3 @@
-
 import type { NuclearDataRepository } from "./data/nuclearDataRepository.js";
 import type { BasicNuclide } from "./types/basicNuclide.js";
 
@@ -85,7 +84,7 @@ function renderChartAxes(
 
     label.classList.add("chart-axis-z");
     label.dataset.axisAtomicNumber = String(z);
-
+    label.dataset.tooltip = `Proton number (Z): ${z}`;
     fragment.appendChild(label);
   }
 
@@ -95,6 +94,9 @@ function renderChartAxes(
     const label = createAxisLabel(n, n + 2, maxAtomicNumber + 2);
 
     label.classList.add("chart-axis-n");
+
+    label.dataset.axisNeutronNumber = String(n);
+    label.dataset.tooltip = `Neutron number (N): ${n}`;
 
     fragment.appendChild(label);
   }
@@ -107,7 +109,6 @@ function renderChartAxes(
 
   fragment.appendChild(corner);
 }
-
 
 // Generate element row labels
 
@@ -130,7 +131,6 @@ function renderElementRowLabels(
   }
 
   for (const nuclide of firstNuclides.values()) {
-
     // Use the axis when there is insufficient space
 
     if (nuclide.neutronNumber < 5) {
@@ -153,19 +153,17 @@ function renderElementRowLabels(
     label.textContent = nuclide.symbol;
     label.dataset.rowSymbol = nuclide.symbol;
 
-    label.title =
-      `${nuclide.symbol} — Z = ${nuclide.atomicNumber}`;
+    label.title = `${nuclide.symbol} — Z = ${nuclide.atomicNumber}`;
 
     // Position five grid cells before the first nuclide
 
-    label.style.gridColumnStart =
-      String(nuclide.neutronNumber + 2 - 5);
+    label.style.gridColumnStart = String(nuclide.neutronNumber + 2 - 5);
 
-    label.style.gridColumnEnd =
-      String(nuclide.neutronNumber + 2);
+    label.style.gridColumnEnd = String(nuclide.neutronNumber + 2);
 
-    label.style.gridRowStart =
-      String(maxAtomicNumber - nuclide.atomicNumber + 1);
+    label.style.gridRowStart = String(
+      maxAtomicNumber - nuclide.atomicNumber + 1,
+    );
 
     fragment.appendChild(label);
   }
@@ -214,14 +212,10 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
   renderChartAxes(fragment, maxAtomicNumber, maxNeutronNumber);
 
-    // Generate element row labels
+  // Generate element row labels
 
-  renderElementRowLabels(
-    fragment,
-    nuclides,
-    maxAtomicNumber,
-  );
-  
+  renderElementRowLabels(fragment, nuclides, maxAtomicNumber);
+
   // Generate and position nuclide tiles
 
   for (const nuclide of nuclides) {
@@ -266,7 +260,7 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
       // Apply decay mode colors and tooltip
 
-            // Apply decay mode colors and tooltip
+      // Apply decay mode colors and tooltip
 
       applyDecayColor(tile, groundState);
 
@@ -290,6 +284,16 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
       }
     } else {
       tile.classList.add("nuclide-tile--basic");
+
+      tile.dataset.tooltip = [
+        `${nuclide.symbol}-${nuclide.massNumber}`,
+        "",
+        `Atomic number (Z): ${nuclide.atomicNumber}`,
+        `Neutron number (N): ${nuclide.neutronNumber}`,
+        `Mass number (A): ${nuclide.massNumber}`,
+        "",
+        "Detailed nuclear data unavailable.",
+      ].join("\n");
     }
 
     // Calculate tile position
