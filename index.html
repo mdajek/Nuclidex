@@ -7,6 +7,7 @@
     <title>Nuclidex</title>
 
     <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/decayChain.css" />
   </head>
   <body>
     <header>
@@ -66,7 +67,7 @@
       title="Zoom out"
       aria-label="Zoom out"
     >
-      −
+      â’
     </button>
 
     <output
@@ -161,7 +162,7 @@
   </li>
 
   <li>
-    <span class="state-legend-symbol">m3…</span>
+    <span class="state-legend-symbol">m3â€¦</span>
     <span>Additional indexed isomeric states</span>
   </li>
 
@@ -180,7 +181,14 @@
 
   <h2>Nuclide Details</h2>
 
-  <div id="nuclide-details-content">
+    <button
+      id="decay-chain-open"
+      type="button"
+      disabled
+  >
+      Explore decay chain
+  </button>
+<div id="nuclide-details-content">
     <p class="nuclide-details-empty">
       Select a nuclide on the chart or use the search.
     </p>
@@ -202,7 +210,7 @@
         Interactive chart of nuclides and nuclear physics tools.
       </p>
 
-      <p>Created by Michał Dajek</p>
+      <p>Created by MichaĹ‚ Dajek</p>
 
       <p id="app-version"></p>
 
@@ -236,7 +244,7 @@
   </div>
 
   <div class="footer-bottom">
-    <p>© 2026 Michał Dajek — Nuclidex</p>
+    <p>Â© 2026 MichaĹ‚ Dajek â€” Nuclidex</p>
 
     <p>
       For educational and scientific purposes.
@@ -252,6 +260,91 @@
 </footer>
 
 
-    <script type="module" src="./dist/app.js"></script>
+    
+    <!-- Decay Chain Explorer -->
+
+    <section
+        id="decay-chain-window"
+        role="dialog"
+        aria-labelledby="decay-chain-title"
+        hidden
+    >
+
+        <div id="decay-chain-titlebar">
+
+            <div id="decay-chain-title">Decay chain explorer (0 chains selected)</div>
+
+            <div class="decay-chain-window-controls">
+
+                <button
+                    id="decay-chain-minimize"
+                    type="button"
+                    aria-label="Minimize"
+                    disabled
+                >&#8722;</button>
+
+                <button
+                    id="decay-chain-maximize"
+                    type="button"
+                    aria-label="Maximize"
+                    disabled
+                >&#9633;</button>
+
+                <button
+                    id="decay-chain-close"
+                    type="button"
+                    aria-label="Close"
+                >&#215;</button>
+
+            </div>
+
+        </div>
+
+        <div id="decay-chain-toolbar">
+    <div class="decay-chain-toolbar-group">
+        <label class="decay-chain-add-more-label">
+            <input id="decay-chain-add-more" type="checkbox" />
+            Add more chains
+        </label>
+        <button id="decay-chain-clear-all" type="button" disabled>Clear all</button>
+    </div>
+    <div class="decay-chain-toolbar-group">
+        <span class="decay-chain-toolbar-caption">Decay labels:</span>
+        <label class="decay-chain-label-option">
+            <input id="decay-chain-show-mode" type="checkbox" checked />
+            Decay mode
+        </label>
+        <label class="decay-chain-label-option">
+            <input id="decay-chain-show-ratio" type="checkbox" checked />
+            Branching ratio
+        </label>
+        <label class="decay-chain-label-option">
+            <input id="decay-chain-show-half-life" type="checkbox" checked />
+            Half-life
+        </label>
+    </div>
+    <div class="decay-chain-toolbar-group">
+        <button id="decay-chain-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="decay-chain-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">&#8722;</button>
+
+        <button id="decay-chain-fit" type="button" title="Fit all chains into the viewport">Fit layout</button>
+    </div>
+</div>
+
+        <div id="decay-chain-viewport">
+
+            <p class="decay-chain-placeholder">
+                Graph visualization under development.
+            </p>
+
+        </div>
+
+        <div id="decay-chain-statusbar"
+            aria-live="polite">
+            No decay chain selected.
+        </div>
+
+    </section>
+<script type="module" src="./dist/app.js"></script>
   </body>
 </html>
