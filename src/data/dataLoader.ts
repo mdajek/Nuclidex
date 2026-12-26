@@ -1,3 +1,5 @@
+import { JsonResourceLoader } from "./jsonResourceLoader.js";
+
 import type {
     NuclearDataset
 } from "../types/dataset.js";
@@ -71,17 +73,11 @@ async function loadJson(
     url: string
 ): Promise<unknown> {
 
-    const response = await fetch(url);
+    const loader = new JsonResourceLoader<unknown>(
+        data => data
+    );
 
-    if (!response.ok) {
-
-        throw new Error(
-            `Failed to load ${url}: ` +
-            `HTTP ${response.status}`
-        );
-    }
-
-    return await response.json();
+    return loader.load(url);
 }
 
 export async function loadNuclideIndex():
@@ -99,12 +95,10 @@ export async function loadNuclideIndex():
     return data as NuclideIndex;
 }
 
-export async function loadNuclearDataset():
+export async function loadNuclearDataset(url = NUCLEAR_DATASET_URL):
     Promise<NuclearDataset> {
 
-    const data = await loadJson(
-        NUCLEAR_DATASET_URL
-    );
+    const data = await loadJson(url);
 
     requireValid(
         validateNuclearDataset(data),
@@ -119,12 +113,12 @@ export interface LoadedNuclearData {
     dataset: NuclearDataset;
 }
 
-export async function loadNuclearData():
+export async function loadNuclearData(datasetUrl = NUCLEAR_DATASET_URL):
     Promise<LoadedNuclearData> {
 
     const [index, dataset] = await Promise.all([
         loadNuclideIndex(),
-        loadNuclearDataset()
+        loadNuclearDataset(datasetUrl)
     ]);
 
     requireValid(

@@ -23,7 +23,7 @@ export interface NubaseState {
 
 export function parseNubaseStates(
   text: string,
-  targetAtomicNumber: number,
+  targetAtomicNumber?: number,
 ): NubaseState[] {
   const states: NubaseState[] = [];
 
@@ -42,7 +42,7 @@ export function parseNubaseStates(
     const atomicNumber = Number(line.slice(4, 7));
     const sourceStateCode = Number(line.slice(7, 8));
 
-    if (atomicNumber !== targetAtomicNumber) {
+    if (targetAtomicNumber !== undefined && atomicNumber !== targetAtomicNumber) {
       continue;
     }
 
@@ -94,6 +94,8 @@ export function parseNubaseStates(
 
   return states.sort(
     (a, b) =>
-      a.massNumber - b.massNumber || a.sourceStateCode - b.sourceStateCode,
+      a.atomicNumber - b.atomicNumber ||
+      a.massNumber - b.massNumber ||
+      a.sourceStateCode - b.sourceStateCode,
   );
 }

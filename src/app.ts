@@ -1,3 +1,4 @@
+import { createPreviewLevelLoader } from "./data/previewLevelLoader.js";
 import { initializeDecayChainWindow } from "./decayChain/ui/decayChainWindow.js";
 import { initializeIsomericTransitions } from "./visualization/initializeIsomericTransitions.js";
 import { loadNuclearData } from "./data/dataLoader.js";
@@ -34,7 +35,15 @@ async function initializeApp(): Promise<void> {
 
     console.log("Loading nuclear data...");
 
-    const { index, dataset } = await loadNuclearData();
+    const previewMode =
+      new URLSearchParams(window.location.search)
+        .get("lazy-preview") === "1";
+
+    const { index, dataset } = await loadNuclearData(
+      previewMode
+        ? "./data/raw/lazy-preview/nuclidex.json"
+        : undefined
+    );
 
     // Initialize the data repository
 
@@ -80,7 +89,12 @@ async function initializeApp(): Promise<void> {
     // Initialize nuclide search
 
     initializeNuclideSearch(repository);
-    initializeNuclideDetails(repository);
+    initializeNuclideDetails(
+      repository,
+      previewMode
+        ? createPreviewLevelLoader(index, dataset)
+        : undefined
+    );
     initializeDecayVisualization(repository);
     initializeIsomericTransitions(repository);
     initializeDecayChainWindow(repository);

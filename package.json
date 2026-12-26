@@ -8,7 +8,7 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs scripts/testNubaseMeasurementMapper.mjs scripts/testNubaseDecayMapper.mjs scripts/testMeasurementProvenance.mjs scripts/testMeasurementResolver.mjs scripts/testIsomerMeasurementMerger.mjs scripts/testIsomerDecayMerger.mjs scripts/testIsomerMerger.mjs scripts/testNubaseStandaloneIsomerMapper.mjs scripts/testXenonMappers.mjs scripts/testXenonDataset.mjs scripts/testBasicNuclideImport.mjs scripts/testDataLoading.mjs scripts/testDataValidation.mjs scripts/testDecayChain.mjs",
+    "test": "npm run build && node --test scripts/testLiveChartCsvParser.mjs scripts/testLiveChartValueParser.mjs scripts/testLiveChartMeasurementMapper.mjs scripts/testLiveChartDecayMapper.mjs scripts/testLiveChartQValuesMapper.mjs scripts/testLiveChartNuclideMapper.mjs scripts/testLiveChartEnergyLevelMapper.mjs scripts/testLiveChartIsomerMapper.mjs scripts/testLiveChartMapper.mjs scripts/testNubaseIsomerMatcher.mjs scripts/testNubaseMeasurementMapper.mjs scripts/testNubaseDecayMapper.mjs scripts/testMeasurementProvenance.mjs scripts/testMeasurementResolver.mjs scripts/testIsomerMeasurementMerger.mjs scripts/testIsomerDecayMerger.mjs scripts/testIsomerMerger.mjs scripts/testNubaseStandaloneIsomerMapper.mjs scripts/testXenonMappers.mjs scripts/testXenonDataset.mjs scripts/testBasicNuclideImport.mjs scripts/testDataLoading.mjs scripts/testDataValidation.mjs scripts/testDecayChain.mjs scripts/testAsyncResourceCache.mjs scripts/testJsonResourceLoader.mjs",
     "test:api": "npm run build && node scripts/testLiveChartClient.mjs",
     "import:livechart": "npm run build && node scripts/importLiveChart.mjs",
     "import:discover": "npm run build && node scripts/discoverLiveChartIsotopes.mjs",
@@ -21,7 +21,13 @@
     "import:xenon": "npm run import:discover && npm run import:xenon:ground && npm run import:xenon:levels && npm run import:nubase && npm run generate:xenon",
     "generate:index": "npm run build && node scripts/generateNuclideIndex.mjs",
     "test:chart": "npm run build && node --test scripts/testChartFunctions.mjs",
-    "test:decay-chain": "npm run build && node --test scripts/testDecayChain.mjs"
+    "test:decay-chain": "npm run build && node --test scripts/testDecayChain.mjs",
+    "audit:ground": "npm run build && node scripts/auditGroundStates.mjs",
+    "audit:nubase": "npm run build && node scripts/auditNubaseStates.mjs",
+    "import:levels": "npm run build && node scripts/importEnergyLevels.mjs",
+    "test:resource-cache": "npm run build && node --test scripts/testAsyncResourceCache.mjs",
+    "test:json-resource": "npm run build && node --test scripts/testJsonResourceLoader.mjs",
+    "test:lazy-preview": "npm run build && node scripts/prepareLazyLoadingPreview.mjs && node --test scripts/testLazyLoadingPreview.mjs"
   },
   "repository": {
     "type": "git",

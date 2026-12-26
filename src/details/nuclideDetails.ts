@@ -1,3 +1,4 @@
+import type { EnergyLevel } from "../types/energyLevel.js";
 import { isUnconfirmedDecay } from "../utils/formatBranchingRatio.js";
 import { createDecayEquation } from "../visualization/createDecayEquation.js";
 import type { NuclearDataRepository } from "../data/nuclearDataRepository.js";
@@ -132,6 +133,11 @@ function addMessage(parent: HTMLElement, message: string): void {
 
 export function initializeNuclideDetails(
   repository: NuclearDataRepository,
+  loadEnergyLevels: (
+    atomicNumber: number,
+    massNumber: number
+  ) => Promise<readonly EnergyLevel[]> = async (z, a) =>
+    repository.getEnergyLevels(z, a),
 ): void {
   const chart = document.getElementById("nuclide-chart");
 
@@ -586,26 +592,52 @@ export function initializeNuclideDetails(
 
     // Energy levels
 
-    const levels = repository.getEnergyLevels(
-      selection.atomicNumber,
-      selection.massNumber,
-    );
-
     const levelsSection = createSection(
       panel,
-      `Energy levels (${levels.length})`,
+      "Energy levels",
       false,
     );
 
-    if (levels.length === 0) {
-      addMessage(levelsSection, "Energy level data is unavailable.");
-    } else {
-      let levelsRendered = false;
+    let levelsRendered = false;
+    let loading = false;
 
-      // Render energy levels only when requested
+    const status = document.createElement("p");
 
-      levelsSection.addEventListener("toggle", () => {
-        if (!levelsSection.open || levelsRendered) {
+    status.className = "nuclide-details-message";
+    status.setAttribute("role", "status");
+
+    levelsSection.appendChild(status);
+
+    levelsSection.addEventListener("toggle", async () => {
+      if (!levelsSection.open || levelsRendered || loading) {
+        return;
+      }
+
+      loading = true;
+      status.textContent = "Loading energy levels...";
+
+      try {
+        const levels = await loadEnergyLevels(
+          selection.atomicNumber,
+          selection.massNumber
+        );
+
+        if (!levelsSection.isConnected) {
+          return;
+        }
+
+        const summary = levelsSection.querySelector("summary");
+
+        if (summary) {
+          summary.textContent =
+            "Energy levels (" + levels.length + ")";
+        }
+
+        if (levels.length === 0) {
+          status.textContent =
+            "Energy level data is unavailable.";
+
+          levelsRendered = true;
           return;
         }
 
@@ -636,9 +668,18 @@ export function initializeNuclideDetails(
         levelList.appendChild(fragment);
         levelsSection.appendChild(levelList);
 
+        status.remove();
         levelsRendered = true;
-      });
-    }
+
+      } catch (error) {
+        status.textContent =
+          "Unable to load energy levels. Close and reopen to retry.";
+
+        console.error(error);
+      } finally {
+        loading = false;
+      }
+    });
 
     // Data sources
 
