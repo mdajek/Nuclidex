@@ -1,4 +1,4 @@
-﻿import { initializeDecayChainWindow } from "./decayChain/ui/decayChainWindow.js";
+import { initializeDecayChainWindow } from "./decayChain/ui/decayChainWindow.js";
 import { initializeIsomericTransitions } from "./visualization/initializeIsomericTransitions.js";
 import { loadNuclearData } from "./data/dataLoader.js";
 import { NuclearDataRepository } from "./data/nuclearDataRepository.js";
@@ -19,7 +19,7 @@ import {
 } from "./visualization/initializeDecayVisualization.js";
 
 const appName = "Nuclidex";
-const appVersion = "0.6.0";
+const appVersion = "0.6.1";
 
 async function initializeApp(): Promise<void> {
   initializeTooltips();

@@ -254,7 +254,7 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
       const decayModes = document.createElement("span");
 
       decayModes.className = "nuclide-decay-modes";
-      decayModes.textContent = formatDecayModes(groundState);
+      decayModes.textContent = formatDecayModes(groundState, true);
 
       tile.appendChild(decayModes);
 
@@ -287,10 +287,6 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
 
       tile.dataset.tooltip = [
         `${nuclide.symbol}-${nuclide.massNumber}`,
-        "",
-        `Atomic number (Z): ${nuclide.atomicNumber}`,
-        `Neutron number (N): ${nuclide.neutronNumber}`,
-        `Mass number (A): ${nuclide.massNumber}`,
         "",
         "Detailed nuclear data unavailable.",
       ].join("\n");

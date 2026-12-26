@@ -180,4 +180,33 @@ export const changelog: ChangelogRelease[] = [
       },
     ],
   },
+  {
+    version: "0.6.1",
+    title: "Nuclide Information Refinement",
+    releaseDate: "2026-12-26",
+    changes: [
+      {
+        category: "Changed",
+        items: [
+          "Improved decay branching fraction terminology.",
+          "Distinguished unknown decay modes from unavailable decay data.",
+          "Improved scientific notation for large half-life values.",
+        ],
+      },
+      {
+        category: "Removed",
+        items: [
+          "Redundant nuclear identification data from nuclide tooltips.",
+          "Redundant decay arrow descriptions.",
+        ],
+      },
+      {
+        category: "Fixed",
+        items: [
+          "Overflow of long half-life labels on nuclide tiles.",
+          "Incorrect display of the additional isomeric states symbol.",
+        ],
+      },
+    ],
+  },
 ];

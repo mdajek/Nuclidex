@@ -53,12 +53,6 @@ export function formatDecayColorTooltip(
 ): string {
   const lines: string[] = [];
 
-  const neutronNumber = nuclide.massNumber - nuclide.atomicNumber;
-
-  lines.push(
-    `A = ${nuclide.massNumber}, Z = ${nuclide.atomicNumber}, N = ${neutronNumber}`,
-  );
-
   // Identify the nuclear state
 
   if (nuclide.stateIndex === 0) {
@@ -101,7 +95,7 @@ export function formatDecayColorTooltip(
 
   if (result.segments.length > 0) {
     lines.push("");
-    lines.push("Color proportions:");
+    lines.push("Decay branching fractions:");
 
     const hasDelayedNeutron = result.segments.some(
       (segment) => segment.category === "beta-delayed-neutron",

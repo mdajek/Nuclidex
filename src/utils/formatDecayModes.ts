@@ -31,13 +31,14 @@ const decayModeSymbols: Record<DecayMode, string> = {
     "isomeric-transition": "IT",
     "spontaneous-fission": "SF",
     "cluster-decay": "CD",
-    "unknown": "?"
+    "unknown": "Unknown"
 };
 
 // Format nuclide decay modes
 
 export function formatDecayModes(
-    nuclide: Nuclide
+    nuclide: Nuclide,
+    compact = false
 ): string {
 
     if (nuclide.stability === "stable") {
@@ -45,7 +46,7 @@ export function formatDecayModes(
     }
 
     if (!nuclide.decays || nuclide.decays.length === 0) {
-        return "?";
+        return compact ? "N/A" : "Unavailable";
     }
 
     const symbols = nuclide.decays.map(

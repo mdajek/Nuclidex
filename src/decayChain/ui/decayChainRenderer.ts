@@ -73,14 +73,14 @@ function createDecayChainTile(node: DecayChainNode): HTMLDivElement {
   const symbolLabel = createLabel("nuclide-symbol", symbol);
 
   let halfLifeText = "No data";
-  let decayText = "?";
+  let decayText = "N/A";
 
   if (nuclearState !== undefined) {
     tile.classList.add("nuclide-tile--detailed");
 
     halfLifeText = formatHalfLife(nuclearState);
 
-    decayText = formatDecayModes(nuclearState);
+    decayText = formatDecayModes(nuclearState, true);
 
     applyDecayColor(tile, nuclearState);
   } else {
@@ -100,12 +100,6 @@ function createDecayChainTile(node: DecayChainNode): HTMLDivElement {
   if (!tile.dataset.tooltip) {
     tile.dataset.tooltip = [
       `${symbol}-${node.reference.massNumber}${stateLabel}`,
-      "",
-      `Atomic number (Z): ${node.reference.atomicNumber}`,
-      `Neutron number (N): ${
-        node.reference.massNumber - node.reference.atomicNumber
-      }`,
-      `Mass number (A): ${node.reference.massNumber}`,
       "",
       `Status: ${node.status}`,
     ].join("\n");
