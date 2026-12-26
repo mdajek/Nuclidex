@@ -1,4 +1,4 @@
-﻿import { JsonResourceLoader } from "./jsonResourceLoader.js";
+﻿import { JsonResourceCatalog } from "./jsonResourceCatalog.js";
 
 import type { NuclearDataset } from "../types/dataset.js";
 import type { NuclideIndex } from "../types/nuclideIndex.js";
@@ -14,7 +14,11 @@ export function createPreviewLevelLoader(
     index: NuclideIndex,
     dataset: NuclearDataset
 ) {
-    const loader = new JsonResourceLoader<EnergyLevel[]>(data => {
+    const catalog = new JsonResourceCatalog<EnergyLevel[]>(
+    new Map([
+        ["preview", "./data/raw/lazy-preview/energy-levels.json"]
+    ]),
+    data => {
 
         if (!Array.isArray(data)) {
             throw new Error("Invalid energy level resource.");
@@ -36,9 +40,7 @@ export function createPreviewLevelLoader(
     });
 
     return async (z: number, a: number) => {
-        const levels = await loader.load(
-            "./data/raw/lazy-preview/energy-levels.json"
-        );
+        const levels = await catalog.load("preview");
 
         return levels.filter(
             level =>
