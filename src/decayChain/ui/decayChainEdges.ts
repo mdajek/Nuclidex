@@ -127,10 +127,9 @@ const tooltipContent = [
     `Decay mode: ${mode}`,
     `Branching ratio: ${ratio}`,
     `Parent half-life: ${halfLife}`,
-    "",
-    target === undefined
-        ? "Daughter nuclear state not uniquely identified."
-        : "The arrow connects the parent and daughter nuclear states."
+    ...(target === undefined
+        ? ["", "Daughter nuclear state not uniquely identified."]
+        : []),
 ].join("\n");
 
 path.setAttribute("data-tooltip", tooltipContent);

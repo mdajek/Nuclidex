@@ -245,7 +245,7 @@ export function renderNuclideChart(repository: NuclearDataRepository): void {
       const halfLife = document.createElement("span");
 
       halfLife.className = "nuclide-half-life";
-      halfLife.textContent = formatHalfLife(groundState);
+      halfLife.textContent = formatHalfLife(groundState, true);
 
       tile.appendChild(halfLife);
 

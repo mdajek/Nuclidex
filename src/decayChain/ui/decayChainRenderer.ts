@@ -78,7 +78,7 @@ function createDecayChainTile(node: DecayChainNode): HTMLDivElement {
   if (nuclearState !== undefined) {
     tile.classList.add("nuclide-tile--detailed");
 
-    halfLifeText = formatHalfLife(nuclearState);
+    halfLifeText = formatHalfLife(nuclearState, true);
 
     decayText = formatDecayModes(nuclearState, true);
 

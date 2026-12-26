@@ -41,8 +41,6 @@ export function createDecayArrowLayer(chart: HTMLElement) {
       ...target.labels,
       "",
       `Parent half-life: ${target.halfLife}`,
-      "",
-      "The arrow indicates the direction of nuclear transformation.",
     ].join("\n");
   }
 

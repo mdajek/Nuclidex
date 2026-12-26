@@ -27,7 +27,7 @@ const qualifierSymbols = {
 
 // Format the half-life of a nuclide
 
-export function formatHalfLife(nuclide: Nuclide): string {
+export function formatHalfLife(nuclide: Nuclide, compact = false): string {
   if (nuclide.stability === "stable") {
     return "Stable";
   }
@@ -53,21 +53,26 @@ export function formatHalfLife(nuclide: Nuclide): string {
   if (!unit) {
     return `${qualifier}${formatScientificNotation(
       seconds.toExponential(2),
+      compact,
     )} s`;
   }
 
   const value = seconds / unit.seconds;
 
-  const formattedValue = Number(value.toPrecision(3));
+  const roundedValue = Number(value.toPrecision(3));
+  const formattedValue = roundedValue >= 10000
+    ? roundedValue.toExponential()
+    : String(roundedValue);
 
   return `${qualifier}${formatScientificNotation(
-    String(formattedValue),
+    formattedValue,
+    compact,
   )} ${unit.symbol}`;
 }
 
 // Format scientific notation using superscript exponents
 
-function formatScientificNotation(value: string): string {
+function formatScientificNotation(value: string, compact = false): string {
   const superscript: Record<string, string> = {
     "0": "⁰",
     "1": "¹",
@@ -93,7 +98,7 @@ function formatScientificNotation(value: string): string {
         .map((character) => superscript[character] ?? character)
         .join("");
 
-      return `${mantissa} × 10${formattedExponent}`;
+      return `${mantissa}${compact ? "\u00d7" : " \u00d7 "}10${formattedExponent}`;
     },
   );
 }
